@@ -2,10 +2,10 @@
 
 ## Tool used
 
-- **Tool:** OpenCode (CLI/desktop coding agent)
+- **Tool:** OpenCode coding agent
 - **Models:** `opencode/deepseek-v4.1-flash-free` for planning, `opencode/big-pickle` for implementation
 - **Session:** `ses_d8d2b308fffeJi29l2LNKF4O2S`, 2026-12-14
-- **Note:** the brief was multi-part plus two short follow-ups; the entries below quote distinct requests from that real conversation. No prompt text was invented.
+- **Note:** the brief was multi-part plus two short follow-ups; the entries quote distinct requests from that real conversation. No prompt text was invented.
 
 ## Five useful requests
 
@@ -58,4 +58,4 @@
 
 ## Ownership statement
 
-I reviewed and can explain the submitted code. AI-generated code was tested, adapted, and understood before inclusion. I can explain the service boundaries, API contracts, prompts, evaluation results, and known limitations in the live review.
+I reviewed and can explain the submitted code. AI-generated code was tested, adapted, and understood. I can explain the service boundaries, API contracts, evaluation results, and known limitations in the live review.

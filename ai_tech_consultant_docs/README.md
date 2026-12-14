@@ -43,32 +43,6 @@ docker compose up --build -d
 
 Open <http://localhost:8080>. Caddy serves the console and proxies `/kb`, `/inbox`, and `/sow`. API docs: <http://localhost:8080/kb/docs> and <http://localhost:8080/sow/docs>. Stop with `docker compose down`; re-seed with `make seed`.
 
-## Local development
-
-Python 3.11+ and Node.js 20+. On Windows PowerShell:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\pip install -r apps\knowledge-brain\requirements.txt -r apps\meeting-to-sow\requirements.txt
-cd apps\knowledge-brain
-..\..\.venv\Scripts\python -m uvicorn app.api.main:app --port 8000
-```
-
-```powershell
-# second terminal
-Invoke-RestMethod -Method Post http://127.0.0.1:8000/v1/ingest `
-  -ContentType 'application/json' -Body '{"source":"fixtures"}'
-cd apps\inbox-agent; npm install; $env:PORT="3000"; npm run dev
-```
-
-```powershell
-# third terminal
-cd apps\meeting-to-sow
-..\..\.venv\Scripts\python -m uvicorn app.api.main:app --port 8100
-```
-
-The console runs with `make web` at <http://localhost:5173>; API bases are configurable in `apps/web/config.js`.
-
 ## Tests and evidence
 
 ```bash
