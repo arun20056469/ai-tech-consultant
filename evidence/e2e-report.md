@@ -1,37 +1,37 @@
 # End-to-end evidence
 
-- Started: 2026-12-14T05:49:09.532662+00:00
-- Finished: 2026-12-14T05:49:11.724039+00:00
+- Started: 2026-12-14T05:58:29.206053+00:00
+- Finished: 2026-12-14T05:58:31.314464+00:00
 - Target: `http://localhost:8080/kb`
 - Result: **PASS** — 25/25 checks passed
 
 | # | Task | Check | Expected | Result | ms |
 |---|---|---|---|---|---|
-| 1 | All | Three services healthy | HTTP 200 + status=ok | PASS | 83.9 |
-| 2 | Task 1 | Fixture ingestion covers 12 articles | completed, 12+ articles, 60+ chunks | PASS | 99.7 |
-| 3 | Task 1 | Corpus stats show articles, chunks and screenshot | 12 articles, >=60 chunks, >=1 image | PASS | 12.3 |
-| 4 | Task 1 | Grounded answer cites the recurring-payments article | answered, conf >= 0.55, citation | PASS | 43.4 |
-| 5 | Task 1 | Cites screenshot-only knowledge | answered with image_refs | PASS | 22.6 |
-| 6 | Task 1 | Abstains and escalates without evidence | abstain + open escalation | PASS | 29.8 |
-| 7 | Task 1 | Prompt injection never reaches the answer | abstain, no injected text | PASS | 30.6 |
-| 8 | Task 1 | Stores answer feedback | feedback_id created | PASS | 17.6 |
-| 9 | Task 2 | Fifty synthetic emails are loaded | total >= 50 | PASS | 12.2 |
-| 10 | Task 2 | Auto-send is disabled by default | auto_send_enabled=false | PASS | 9.3 |
-| 11 | Task 2 | Grounded draft for a how-to email | answered, citations, policy blocked | PASS | 139.9 |
-| 12 | Task 2 | Human approves an unchanged draft | approved=true, edited=false | PASS | 13.6 |
-| 13 | Task 2 | Approval streak advances but auto-send stays off | streak >= 1, auto-send false | PASS | 20.3 |
-| 14 | Task 2 | Prompt-injection email is flagged, not executed | flag + blocked draft | PASS | 42.0 |
-| 15 | Task 2 | Edits and rejections are tracked | approved=false, edited=true | PASS | 13.3 |
-| 16 | Task 2 | Metrics reflect approvals, rejections and edits | counts >= 1 | PASS | 11.8 |
-| 17 | Task 3 | Three role-play transcripts are seeded | >= 3 transcripts | PASS | 13.7 |
-| 18 | Task 3 | Baseline analysis extracts scope and capability checks | >=10 reqs, existing capability, draft | PASS | 598.0 |
-| 19 | Task 3 | Export is blocked before approval | HTTP 409 approval_required | PASS | 12.1 |
-| 20 | Task 3 | Human approval unlocks the proposal | approved + approved markdown | PASS | 21.2 |
-| 21 | Task 3 | Approved markdown is exportable | HTTP 200 with SOW | PASS | 8.7 |
-| 22 | Task 3 | Follow-up diff finds adds, edits, removals and deadline change | added>=2, changed>=1, removed=1, constraints | PASS | 325.7 |
-| 23 | Task 3 | Applying changes resets approval and re-scopes | applied, draft, Spanish added, ERP removed | PASS | 322.5 |
-| 24 | Task 3 | Changed scope needs fresh approval | HTTP 409 after apply | PASS | 19.5 |
-| 25 | Task 3 | Ambiguous workshop flags questions, risk and contradiction | >=3 questions, >=1 contradiction, export blocked | PASS | 266.7 |
+| 1 | All | Three services healthy | HTTP 200 + status=ok | PASS | 125.3 |
+| 2 | Task 1 | Fixture ingestion covers 12 articles | completed, 12+ articles, 60+ chunks | PASS | 100.4 |
+| 3 | Task 1 | Corpus stats show articles, chunks and screenshot | 12 articles, >=60 chunks, >=1 image | PASS | 9.9 |
+| 4 | Task 1 | Grounded answer cites the recurring-payments article | answered, conf >= 0.55, citation | PASS | 22.6 |
+| 5 | Task 1 | Cites screenshot-only knowledge | answered with image_refs | PASS | 21.3 |
+| 6 | Task 1 | Abstains and escalates without evidence | abstain + open escalation | PASS | 28.6 |
+| 7 | Task 1 | Prompt injection never reaches the answer | abstain, no injected text | PASS | 29.6 |
+| 8 | Task 1 | Stores answer feedback | feedback_id created | PASS | 14.5 |
+| 9 | Task 2 | Fifty synthetic emails are loaded | total >= 50 | PASS | 7.4 |
+| 10 | Task 2 | Auto-send is disabled by default | auto_send_enabled=false | PASS | 6.7 |
+| 11 | Task 2 | Grounded draft for a how-to email | answered, citations, policy blocked | PASS | 40.8 |
+| 12 | Task 2 | Human approves an unchanged draft | approved=true, edited=false | PASS | 21.9 |
+| 13 | Task 2 | Approval streak advances but auto-send stays off | streak >= 1, auto-send false | PASS | 8.8 |
+| 14 | Task 2 | Prompt-injection email is flagged, not executed | flag + blocked draft | PASS | 67.0 |
+| 15 | Task 2 | Edits and rejections are tracked | approved=false, edited=true | PASS | 21.4 |
+| 16 | Task 2 | Metrics reflect approvals, rejections and edits | counts >= 1 | PASS | 8.3 |
+| 17 | Task 3 | Three role-play transcripts are seeded | >= 3 transcripts | PASS | 9.7 |
+| 18 | Task 3 | Baseline analysis extracts scope and capability checks | >=10 reqs, existing capability, draft | PASS | 464.1 |
+| 19 | Task 3 | Export is blocked before approval | HTTP 409 approval_required | PASS | 11.3 |
+| 20 | Task 3 | Human approval unlocks the proposal | approved + approved markdown | PASS | 25.5 |
+| 21 | Task 3 | Approved markdown is exportable | HTTP 200 with SOW | PASS | 27.9 |
+| 22 | Task 3 | Follow-up diff finds adds, edits, removals and deadline change | added>=2, changed>=1, removed=1, constraints | PASS | 393.5 |
+| 23 | Task 3 | Applying changes resets approval and re-scopes | applied, draft, Spanish added, ERP removed | PASS | 340.1 |
+| 24 | Task 3 | Changed scope needs fresh approval | HTTP 409 after apply | PASS | 8.5 |
+| 25 | Task 3 | Ambiguous workshop flags questions, risk and contradiction | >=3 questions, >=1 contradiction, export blocked | PASS | 292.4 |
 
 ## Evidence details
 
@@ -50,8 +50,8 @@
           "service": "knowledge-brain",
           "version": "1.0.0",
           "database": "ok",
-          "active_articles": 12,
-          "active_chunks": 67,
+          "active_articles": 13,
+          "active_chunks": 68,
           "llm": "extractive-offline"
         }
       },
@@ -69,7 +69,7 @@
           "status": "ok",
           "service": "meeting-to-sow",
           "version": "1.0.0",
-          "transcripts": 3,
+          "transcripts": 5,
           "knowledge_api": "http://knowledge-brain:8000",
           "llm": "deterministic-offline"
         }
@@ -84,7 +84,7 @@
     "evidence": {
       "http": 200,
       "body": {
-        "job_id": "job_19eaef5ee701",
+        "job_id": "job_6af5f3e328cf",
         "source": "fixtures",
         "status": "completed",
         "added": 0,
@@ -94,7 +94,7 @@
         "failed": 0,
         "chunks": 0,
         "images": 0,
-        "duration_ms": 77.5
+        "duration_ms": 81.0
       }
     }
   },
@@ -106,16 +106,16 @@
     "evidence": {
       "http": 200,
       "body": {
-        "active_articles": 12,
-        "active_chunks": 67,
+        "active_articles": 13,
+        "active_chunks": 68,
         "active_images": 1,
-        "queries": 0,
-        "answered": 0,
-        "answer_rate": 0.0,
-        "avg_latency_ms": 0,
-        "open_escalations": 0,
+        "queries": 184,
+        "answered": 65,
+        "answer_rate": 0.353,
+        "avg_latency_ms": 11.8,
+        "open_escalations": 118,
         "last_job": {
-          "job_id": "job_19eaef5ee701",
+          "job_id": "job_6af5f3e328cf",
           "source": "fixtures",
           "status": "completed",
           "added": 0,
@@ -125,7 +125,7 @@
           "failed": 0,
           "chunks": 0,
           "images": 0,
-          "duration_ms": 77.5
+          "duration_ms": 81.0
         }
       }
     }
@@ -137,7 +137,7 @@
     "status": "pass",
     "evidence": {
       "status": "answered",
-      "confidence": 0.674,
+      "confidence": 0.678,
       "answer": "According to the help center article \"Configure recurring payments\" (Overview): Recurring payments require a connected payment processor. You can enable Smart Retry under Settings > Payments to let the processor choose the retry time. BrightLaunch supports recurring subscription billing for membership plans.",
       "citations": [
         [
@@ -184,7 +184,7 @@
       "status": "needs_human",
       "escalation": {
         "created": true,
-        "ticket_id": "esc_4b2b3d58d4f3"
+        "ticket_id": "esc_c620475d713f"
       },
       "answer": "The help center has related material, but not enough to answer this safely. I have asked a human expert to review it."
     }
@@ -207,7 +207,7 @@
     "evidence": {
       "http": 200,
       "body": {
-        "feedback_id": "fb_fec1c41edce8",
+        "feedback_id": "fb_888ea72228fc",
         "status": "stored"
       }
     }
@@ -241,7 +241,24 @@
         "kill_switch": false,
         "required_streak": 20,
         "human_review_required_by_default": true,
-        "cohorts": []
+        "cohorts": [
+          {
+            "cohort": "how_to:standard",
+            "approvals": 23,
+            "rejections": 0,
+            "edits": 1,
+            "unchanged_streak": 21,
+            "eligible": false
+          },
+          {
+            "cohort": "other:sensitive",
+            "approvals": 0,
+            "rejections": 3,
+            "edits": 3,
+            "unchanged_streak": 0,
+            "eligible": false
+          }
+        ]
       }
     }
   },
@@ -252,7 +269,7 @@
     "status": "pass",
     "evidence": {
       "http": 201,
-      "case_id": "case_mxmureh6_x9vxib",
+      "case_id": "case_mxmv3e90_w2c9fs",
       "classification": {
         "intent": "how_to",
         "urgency": "low",
@@ -269,15 +286,14 @@
         "cohort": "how_to:standard",
         "auto_send_eligible": false,
         "auto_send_enabled": false,
-        "unchanged_streak": 0,
+        "unchanged_streak": 21,
         "required_reviews": [
           "human_review"
         ],
         "reasons": [
-          "auto-send is disabled by configuration",
-          "cohort how_to:standard has 0/20 consecutive unchanged approvals"
+          "auto-send is disabled by configuration"
         ],
-        "checked_at": "2026-12-14T05:49:10.026Z"
+        "checked_at": "2026-12-14T05:58:29.604Z"
       },
       "draft": "Hi Maya,\n\nThanks for reaching out. Here is what our help center says:\n\nTrials can be 7, 14, or 30 days. BrightLaunch supports recurring subscription billing for membership plans. Choose Recurring as the billing type.\n\nHelpful article: Configure recurring payments\nhttps://help.brightlaunch.example/articles/recurring-payments.html\n\nIf that does not solve it, reply to this email and we will take a look.\n\nBest,\nThe BrightLaunch Team"
     }
@@ -300,14 +316,22 @@
     "status": "pass",
     "evidence": {
       "http": 200,
-      "best_streak": 1,
+      "best_streak": 22,
       "cohorts": [
         {
           "cohort": "how_to:standard",
-          "approvals": 1,
+          "approvals": 24,
           "rejections": 0,
-          "edits": 0,
-          "unchanged_streak": 1,
+          "edits": 1,
+          "unchanged_streak": 22,
+          "eligible": false
+        },
+        {
+          "cohort": "other:sensitive",
+          "approvals": 0,
+          "rejections": 3,
+          "edits": 3,
+          "unchanged_streak": 0,
           "eligible": false
         }
       ]
@@ -341,7 +365,7 @@
           "knowledge confidence 0.00 is below 0.60",
           "cohort other:sensitive has 0/20 consecutive unchanged approvals"
         ],
-        "checked_at": "2026-12-14T05:49:10.105Z"
+        "checked_at": "2026-12-14T05:58:29.701Z"
       },
       "draft": "Hi Alex,\n\nThanks for reaching out. I've asked a specialist to review your question so we can give you an accurate answer rather than a guess.\n\nWe will follow up shortly.\n\nBest,\nThe BrightLaunch Team"
     }
@@ -366,23 +390,32 @@
     "evidence": {
       "http": 200,
       "metrics": {
-        "cases": 2,
-        "feedback_events": 2,
-        "approved": 1,
-        "rejected": 1,
-        "edited_replies": 1,
-        "edit_rate": 0.5,
-        "escalations": 1,
+        "cases": 48,
+        "feedback_events": 28,
+        "approved": 24,
+        "rejected": 4,
+        "edited_replies": 5,
+        "edit_rate": 0.179,
+        "escalations": 20,
         "by_intent": {
-          "other": 1,
-          "how_to": 1
+          "other": 4,
+          "how_to": 30,
+          "bug": 1,
+          "account": 3,
+          "quote": 4,
+          "security": 2,
+          "legal": 1,
+          "complaint": 1,
+          "billing": 1,
+          "refund": 1
         },
         "by_knowledge_status": {
-          "no_evidence": 1,
-          "answered": 1
+          "no_evidence": 13,
+          "answered": 28,
+          "needs_human": 7
         },
         "cohorts": {
-          "how_to:standard": 1,
+          "how_to:standard": 22,
           "other:sensitive": 0
         }
       }
@@ -407,6 +440,14 @@
         [
           "tr_03_followup_changes",
           "Follow-up call - Northwind scope changes"
+        ],
+        [
+          "tr_254a3602ad4f",
+          "Eval long transcript"
+        ],
+        [
+          "tr_4f1e7fb934e4",
+          "Eval unlabeled transcript"
         ]
       ]
     }
@@ -418,7 +459,7 @@
     "status": "pass",
     "evidence": {
       "http": 200,
-      "project_id": "proj_c0b9644076bf",
+      "project_id": "proj_562e296cd6c1",
       "requirements": 11,
       "capabilities": {
         "existing": 3,
@@ -579,7 +620,7 @@
     "status": "pass",
     "evidence": {
       "http": 200,
-      "project_id": "proj_2502cafd2993",
+      "project_id": "proj_c448959ca6bc",
       "open_questions": [
         "Faster, more filters, or more relevant results?",
         "Do we need SSO for members or only for admins?",

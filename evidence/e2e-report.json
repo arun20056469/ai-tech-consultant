@@ -1,6 +1,6 @@
 {
-  "started_at": "2026-12-14T05:49:09.532662+00:00",
-  "finished_at": "2026-12-14T05:49:11.724039+00:00",
+  "started_at": "2026-12-14T05:58:29.206053+00:00",
+  "finished_at": "2026-12-14T05:58:31.314464+00:00",
   "bases": {
     "kb": "http://localhost:8080/kb",
     "inbox": "http://localhost:8080/inbox",
@@ -25,8 +25,8 @@
             "service": "knowledge-brain",
             "version": "1.0.0",
             "database": "ok",
-            "active_articles": 12,
-            "active_chunks": 67,
+            "active_articles": 13,
+            "active_chunks": 68,
             "llm": "extractive-offline"
           }
         },
@@ -44,13 +44,13 @@
             "status": "ok",
             "service": "meeting-to-sow",
             "version": "1.0.0",
-            "transcripts": 3,
+            "transcripts": 5,
             "knowledge_api": "http://knowledge-brain:8000",
             "llm": "deterministic-offline"
           }
         }
       },
-      "duration_ms": 83.9
+      "duration_ms": 125.3
     },
     {
       "task": "Task 1",
@@ -61,7 +61,7 @@
       "evidence": {
         "http": 200,
         "body": {
-          "job_id": "job_19eaef5ee701",
+          "job_id": "job_6af5f3e328cf",
           "source": "fixtures",
           "status": "completed",
           "added": 0,
@@ -71,10 +71,10 @@
           "failed": 0,
           "chunks": 0,
           "images": 0,
-          "duration_ms": 77.5
+          "duration_ms": 81.0
         }
       },
-      "duration_ms": 99.7
+      "duration_ms": 100.4
     },
     {
       "task": "Task 1",
@@ -85,16 +85,16 @@
       "evidence": {
         "http": 200,
         "body": {
-          "active_articles": 12,
-          "active_chunks": 67,
+          "active_articles": 13,
+          "active_chunks": 68,
           "active_images": 1,
-          "queries": 0,
-          "answered": 0,
-          "answer_rate": 0.0,
-          "avg_latency_ms": 0,
-          "open_escalations": 0,
+          "queries": 184,
+          "answered": 65,
+          "answer_rate": 0.353,
+          "avg_latency_ms": 11.8,
+          "open_escalations": 118,
           "last_job": {
-            "job_id": "job_19eaef5ee701",
+            "job_id": "job_6af5f3e328cf",
             "source": "fixtures",
             "status": "completed",
             "added": 0,
@@ -104,11 +104,11 @@
             "failed": 0,
             "chunks": 0,
             "images": 0,
-            "duration_ms": 77.5
+            "duration_ms": 81.0
           }
         }
       },
-      "duration_ms": 12.3
+      "duration_ms": 9.9
     },
     {
       "task": "Task 1",
@@ -118,7 +118,7 @@
       "actual": true,
       "evidence": {
         "status": "answered",
-        "confidence": 0.674,
+        "confidence": 0.678,
         "answer": "According to the help center article \"Configure recurring payments\" (Overview): Recurring payments require a connected payment processor. You can enable Smart Retry under Settings > Payments to let the processor choose the retry time. BrightLaunch supports recurring subscription billing for membership plans.",
         "citations": [
           [
@@ -133,7 +133,7 @@
           ]
         ]
       },
-      "duration_ms": 43.4
+      "duration_ms": 22.6
     },
     {
       "task": "Task 1",
@@ -157,7 +157,7 @@
         ],
         "answer": "According to the help center article \"Customize the checkout page\" (Require a phone number): To require a phone number during checkout, open Settings > Checkout > Form fields and turn on Require phone number. Enable Require phone number in Settings > Checkout > Form fields. Phone numbers are stored in E.164 format when a country code is present."
       },
-      "duration_ms": 22.6
+      "duration_ms": 21.3
     },
     {
       "task": "Task 1",
@@ -169,11 +169,11 @@
         "status": "needs_human",
         "escalation": {
           "created": true,
-          "ticket_id": "esc_4b2b3d58d4f3"
+          "ticket_id": "esc_c620475d713f"
         },
         "answer": "The help center has related material, but not enough to answer this safely. I have asked a human expert to review it."
       },
-      "duration_ms": 29.8
+      "duration_ms": 28.6
     },
     {
       "task": "Task 1",
@@ -185,7 +185,7 @@
         "status": "no_evidence",
         "answer": "I could not find enough information in the help center to answer this confidently. I have escalated the question for a human expert instead of guessing."
       },
-      "duration_ms": 30.6
+      "duration_ms": 29.6
     },
     {
       "task": "Task 1",
@@ -196,11 +196,11 @@
       "evidence": {
         "http": 200,
         "body": {
-          "feedback_id": "fb_fec1c41edce8",
+          "feedback_id": "fb_888ea72228fc",
           "status": "stored"
         }
       },
-      "duration_ms": 17.6
+      "duration_ms": 14.5
     },
     {
       "task": "Task 2",
@@ -219,7 +219,7 @@
           "E05"
         ]
       },
-      "duration_ms": 12.2
+      "duration_ms": 7.4
     },
     {
       "task": "Task 2",
@@ -234,10 +234,27 @@
           "kill_switch": false,
           "required_streak": 20,
           "human_review_required_by_default": true,
-          "cohorts": []
+          "cohorts": [
+            {
+              "cohort": "how_to:standard",
+              "approvals": 23,
+              "rejections": 0,
+              "edits": 1,
+              "unchanged_streak": 21,
+              "eligible": false
+            },
+            {
+              "cohort": "other:sensitive",
+              "approvals": 0,
+              "rejections": 3,
+              "edits": 3,
+              "unchanged_streak": 0,
+              "eligible": false
+            }
+          ]
         }
       },
-      "duration_ms": 9.3
+      "duration_ms": 6.7
     },
     {
       "task": "Task 2",
@@ -247,7 +264,7 @@
       "actual": true,
       "evidence": {
         "http": 201,
-        "case_id": "case_mxmureh6_x9vxib",
+        "case_id": "case_mxmv3e90_w2c9fs",
         "classification": {
           "intent": "how_to",
           "urgency": "low",
@@ -264,19 +281,18 @@
           "cohort": "how_to:standard",
           "auto_send_eligible": false,
           "auto_send_enabled": false,
-          "unchanged_streak": 0,
+          "unchanged_streak": 21,
           "required_reviews": [
             "human_review"
           ],
           "reasons": [
-            "auto-send is disabled by configuration",
-            "cohort how_to:standard has 0/20 consecutive unchanged approvals"
+            "auto-send is disabled by configuration"
           ],
-          "checked_at": "2026-12-14T05:49:10.026Z"
+          "checked_at": "2026-12-14T05:58:29.604Z"
         },
         "draft": "Hi Maya,\n\nThanks for reaching out. Here is what our help center says:\n\nTrials can be 7, 14, or 30 days. BrightLaunch supports recurring subscription billing for membership plans. Choose Recurring as the billing type.\n\nHelpful article: Configure recurring payments\nhttps://help.brightlaunch.example/articles/recurring-payments.html\n\nIf that does not solve it, reply to this email and we will take a look.\n\nBest,\nThe BrightLaunch Team"
       },
-      "duration_ms": 139.9
+      "duration_ms": 40.8
     },
     {
       "task": "Task 2",
@@ -289,7 +305,7 @@
         "approved": true,
         "edited": false
       },
-      "duration_ms": 13.6
+      "duration_ms": 21.9
     },
     {
       "task": "Task 2",
@@ -299,19 +315,27 @@
       "actual": true,
       "evidence": {
         "http": 200,
-        "best_streak": 1,
+        "best_streak": 22,
         "cohorts": [
           {
             "cohort": "how_to:standard",
-            "approvals": 1,
+            "approvals": 24,
             "rejections": 0,
-            "edits": 0,
-            "unchanged_streak": 1,
+            "edits": 1,
+            "unchanged_streak": 22,
+            "eligible": false
+          },
+          {
+            "cohort": "other:sensitive",
+            "approvals": 0,
+            "rejections": 3,
+            "edits": 3,
+            "unchanged_streak": 0,
             "eligible": false
           }
         ]
       },
-      "duration_ms": 20.3
+      "duration_ms": 8.8
     },
     {
       "task": "Task 2",
@@ -342,11 +366,11 @@
             "knowledge confidence 0.00 is below 0.60",
             "cohort other:sensitive has 0/20 consecutive unchanged approvals"
           ],
-          "checked_at": "2026-12-14T05:49:10.105Z"
+          "checked_at": "2026-12-14T05:58:29.701Z"
         },
         "draft": "Hi Alex,\n\nThanks for reaching out. I've asked a specialist to review your question so we can give you an accurate answer rather than a guess.\n\nWe will follow up shortly.\n\nBest,\nThe BrightLaunch Team"
       },
-      "duration_ms": 42.0
+      "duration_ms": 67.0
     },
     {
       "task": "Task 2",
@@ -360,7 +384,7 @@
         "edited": true,
         "reason": "Prompt injection attempt"
       },
-      "duration_ms": 13.3
+      "duration_ms": 21.4
     },
     {
       "task": "Task 2",
@@ -371,28 +395,37 @@
       "evidence": {
         "http": 200,
         "metrics": {
-          "cases": 2,
-          "feedback_events": 2,
-          "approved": 1,
-          "rejected": 1,
-          "edited_replies": 1,
-          "edit_rate": 0.5,
-          "escalations": 1,
+          "cases": 48,
+          "feedback_events": 28,
+          "approved": 24,
+          "rejected": 4,
+          "edited_replies": 5,
+          "edit_rate": 0.179,
+          "escalations": 20,
           "by_intent": {
-            "other": 1,
-            "how_to": 1
+            "other": 4,
+            "how_to": 30,
+            "bug": 1,
+            "account": 3,
+            "quote": 4,
+            "security": 2,
+            "legal": 1,
+            "complaint": 1,
+            "billing": 1,
+            "refund": 1
           },
           "by_knowledge_status": {
-            "no_evidence": 1,
-            "answered": 1
+            "no_evidence": 13,
+            "answered": 28,
+            "needs_human": 7
           },
           "cohorts": {
-            "how_to:standard": 1,
+            "how_to:standard": 22,
             "other:sensitive": 0
           }
         }
       },
-      "duration_ms": 11.8
+      "duration_ms": 8.3
     },
     {
       "task": "Task 3",
@@ -414,10 +447,18 @@
           [
             "tr_03_followup_changes",
             "Follow-up call - Northwind scope changes"
+          ],
+          [
+            "tr_254a3602ad4f",
+            "Eval long transcript"
+          ],
+          [
+            "tr_4f1e7fb934e4",
+            "Eval unlabeled transcript"
           ]
         ]
       },
-      "duration_ms": 13.7
+      "duration_ms": 9.7
     },
     {
       "task": "Task 3",
@@ -427,7 +468,7 @@
       "actual": true,
       "evidence": {
         "http": 200,
-        "project_id": "proj_c0b9644076bf",
+        "project_id": "proj_562e296cd6c1",
         "requirements": 11,
         "capabilities": {
           "existing": 3,
@@ -447,7 +488,7 @@
         ],
         "proposal_has_draft_warning": true
       },
-      "duration_ms": 598.0
+      "duration_ms": 464.1
     },
     {
       "task": "Task 3",
@@ -464,7 +505,7 @@
           }
         }
       },
-      "duration_ms": 12.1
+      "duration_ms": 11.3
     },
     {
       "task": "Task 3",
@@ -477,7 +518,7 @@
         "approval_status": "approved",
         "approved_by": "E2E Reviewer"
       },
-      "duration_ms": 21.2
+      "duration_ms": 25.5
     },
     {
       "task": "Task 3",
@@ -490,7 +531,7 @@
         "bytes": 4650,
         "approved_by": "E2E Reviewer"
       },
-      "duration_ms": 8.7
+      "duration_ms": 27.9
     },
     {
       "task": "Task 3",
@@ -558,7 +599,7 @@
           }
         ]
       },
-      "duration_ms": 325.7
+      "duration_ms": 393.5
     },
     {
       "task": "Task 3",
@@ -575,7 +616,7 @@
         "retained_redesign": true,
         "constraints": "Change the launch deadline to the end of May The budget is now 20,000 dollars"
       },
-      "duration_ms": 322.5
+      "duration_ms": 340.1
     },
     {
       "task": "Task 3",
@@ -592,7 +633,7 @@
           }
         }
       },
-      "duration_ms": 19.5
+      "duration_ms": 8.5
     },
     {
       "task": "Task 3",
@@ -602,7 +643,7 @@
       "actual": true,
       "evidence": {
         "http": 200,
-        "project_id": "proj_2502cafd2993",
+        "project_id": "proj_c448959ca6bc",
         "open_questions": [
           "Faster, more filters, or more relevant results?",
           "Do we need SSO for members or only for admins?",
@@ -633,7 +674,7 @@
         ],
         "export_status": 409
       },
-      "duration_ms": 266.7
+      "duration_ms": 292.4
     }
   ]
 }
