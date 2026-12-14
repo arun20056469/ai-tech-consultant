@@ -1,0 +1,26 @@
+:8080 {
+	encode gzip
+
+	handle_path /kb/* {
+		reverse_proxy knowledge-brain:8000
+	}
+
+	handle_path /inbox/* {
+		reverse_proxy inbox-agent:3000
+	}
+
+	handle_path /sow/* {
+		reverse_proxy meeting-to-sow:8100
+	}
+
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+}

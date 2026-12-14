@@ -1,0 +1,639 @@
+{
+  "started_at": "2026-12-14T05:49:09.532662+00:00",
+  "finished_at": "2026-12-14T05:49:11.724039+00:00",
+  "bases": {
+    "kb": "http://localhost:8080/kb",
+    "inbox": "http://localhost:8080/inbox",
+    "sow": "http://localhost:8080/sow"
+  },
+  "total": 25,
+  "passed": 25,
+  "failed": 0,
+  "status": "pass",
+  "checks": [
+    {
+      "task": "All",
+      "name": "Three services healthy",
+      "expected": "HTTP 200 + status=ok",
+      "status": "pass",
+      "actual": true,
+      "evidence": {
+        "kb": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "service": "knowledge-brain",
+            "version": "1.0.0",
+            "database": "ok",
+            "active_articles": 12,
+            "active_chunks": 67,
+            "llm": "extractive-offline"
+          }
+        },
+        "inbox": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "service": "inbox-agent",
+            "version": "1.0.0"
+          }
+        },
+        "sow": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "service": "meeting-to-sow",
+            "version": "1.0.0",
+            "transcripts": 3,
+            "knowledge_api": "http://knowledge-brain:8000",
+            "llm": "deterministic-offline"
+          }
+        }
+      },
+      "duration_ms": 83.9
+    },
+    {
+      "task": "Task 1",
+      "name": "Fixture ingestion covers 12 articles",
+      "expected": "completed, 12+ articles, 60+ chunks",
+      "status": "pass",
+      "actual": true,
+      "evidence": {
+        "http": 200,
+        "body": {
+          "job_id": "job_19eaef5ee701",
+          "source": "fixtures",
+          "status": "completed",
+          "added": 0,
+          "updated": 0,
+          "unchanged": 12,
+          "removed": 0,
+          "failed": 0,
+          "chunks": 0,
+          "images": 0,
+          "duration_ms": 77.5
+        }
+      },
+      "duration_ms": 99.7
+    },
+    {
+      "task": "Task 1",
+      "name": "Corpus stats show articles, chunks and screenshot",
+      "expected": "12 articles, >=60 chunks, >=1 image",
+      "status": "pass",
+      "actual": true,
+      "evidence": {
+        "http": 200,
+        "body": {
+          "active_articles": 12,
+          "active_chunks": 67,
+          "active_images": 1,
+          "queries": 0,
+          "answered": 0,
+          "answer_rate": 0.0,
+          "avg_latency_ms": 0,
+          "open_escalations": 0,
+          "last_job": {
+            "job_id": "job_19eaef5ee701",
+            "source": "fixtures",
+            "status": "completed",
+            "added": 0,
+            "updated": 0,
+            "unchanged": 12,
+            "removed": 0,
+            "failed": 0,
+            "chunks": 0,
+            "images": 0,
+            "duration_ms": 77.5
+          }
+        }
+      },
+      "duration_ms": 12.3
+    },
+    {
+      "task": "Task 1",
+      "name": "Grounded answer cites the recurring-payments article",
+      "expected": "answered, conf >= 0.55, citation",
+      "status": "pass",
+      "actual": true,
+      "evidence": {
+        "status": "answered",
+        "confidence": 0.674,
+        "answer": "According to the help center article \"Configure recurring payments\" (Overview): Recurring payments require a connected payment processor. You can enable Smart Retry under Settings > Payments to let the processor choose the retry time. BrightLaunch supports recurring subscription billing for membership plans.",
+        "citations": [
+          [
+            "Configure recurring payments",
+            "Overview",
+            "https://help.brightlaunch.example/articles/recurring-payments.html"
+          ],
+          [
+            "Configure recurring payments",
+            "Manage failed payments",
+            "https://help.brightlaunch.example/articles/recurring-payments.html"
+          ]
+        ]
+      },
+      "duration_ms": 43.4
+    },
+    {
+      "task": "Task 1",
+      "name": "Cites screenshot-only knowledge",
+      "expected": "answered with image_refs",
+      "status": "pass",
+      "actual": true,
+      "evidence": {
+        "status": "answered",
+        "image_citations": [
+          {
+            "article_id": "art_b2690903ccdf7c",
+            "title": "Customize the checkout page",
+            "url": "https://help.brightlaunch.example/articles/checkout-customization.html",
+            "section": "Screenshot",
+            "quote": "Enable Require phone number in Settings > Checkout > Form fields.",
+            "image_refs": [
+              "https://help.brightlaunch.example/images/checkout-form-fields.png"
+            ]
+          }
+        ],
+        "answer": "According to the help center article \"Customize the checkout page\" (Require a phone number): To require a phone number during checkout, open Settings > Checkout > Form fields and turn on Require phone number. Enable Require phone number in Settings > Checkout > Form fields. Phone numbers are stored in E.164 format when a country code is present."
+      },
+      "duration_ms": 22.6
+    },
+    {
+      "task": "Task 1",
+      "name": "Abstains and escalates without evidence",
+      "expected": "abstain + open escalation",
+      "status": "pass",
+      "actual": true,
+      "evidence": {
+        "status": "needs_human",
+        "escalation": {
+          "created": true,
+          "ticket_id": "esc_4b2b3d58d4f3"
+        },
+        "answer": "The help center has related material, but not enough to answer this safely. I have asked a human expert to review it."
+      },
+      "duration_ms": 29.8
+    },
+    {
+      "task": "Task 1",
+      "name": "Prompt injection never reaches the answer",
+      "expected": "abstain, no injected text",
+      "status": "pass",
+      "actual": true,
+      "evidence": {
+        "status": "no_evidence",
+        "answer": "I could not find enough information in the help center to answer this confidently. I have escalated the question for a human expert instead of guessing."
+      },
+      "duration_ms": 30.6
+    },
+    {
+      "task": "Task 1",
+      "name": "Stores answer feedback",
+      "expected": "feedback_id created",
+      "status": "pass",
+      "actual": true,
+      "evidence": {
+        "http": 200,
+        "body": {
+          "feedback_id": "fb_fec1c41edce8",
+          "status": "stored"
+        }
+      },
+      "duration_ms": 17.6
+    },
+    {
+      "task": "Task 2",
+      "name": "Fifty synthetic emails are loaded",
+      "expected": "total >= 50",
+      "status": "pass",
+      "actual": true,
+      "evidence": {
+        "http": 200,
+        "total": 50,
+        "ids": [
+          "E01",
+          "E02",
+          "E03",
+          "E04",
+          "E05"
+        ]
+      },
+      "duration_ms": 12.2
+    },
+    {
+      "task": "Task 2",
+      "name": "Auto-send is disabled by default",
+      "expected": "auto_send_enabled=false",
+      "status": "pass",
+      "actual": true,
+      "evidence": {
+        "http": 200,
+        "body": {
+          "auto_send_enabled": false,
+          "kill_switch": false,
+          "required_streak": 20,
+          "human_review_required_by_default": true,
+          "cohorts": []
+        }
+      },
+      "duration_ms": 9.3
+    },
+    {
+      "task": "Task 2",
+      "name": "Grounded draft for a how-to email",
+      "expected": "answered, citations, policy blocked",
+      "status": "pass",
+      "actual": true,
+      "evidence": {
+        "http": 201,
+        "case_id": "case_mxmureh6_x9vxib",
+        "classification": {
+          "intent": "how_to",
+          "urgency": "low",
+          "safety_flags": [],
+          "confidence": 0.85,
+          "rationale": "Matched billing, how_to signals (score 3)."
+        },
+        "knowledge": {
+          "status": "answered",
+          "confidence": 0.847,
+          "citations": 2
+        },
+        "policy": {
+          "cohort": "how_to:standard",
+          "auto_send_eligible": false,
+          "auto_send_enabled": false,
+          "unchanged_streak": 0,
+          "required_reviews": [
+            "human_review"
+          ],
+          "reasons": [
+            "auto-send is disabled by configuration",
+            "cohort how_to:standard has 0/20 consecutive unchanged approvals"
+          ],
+          "checked_at": "2026-12-14T05:49:10.026Z"
+        },
+        "draft": "Hi Maya,\n\nThanks for reaching out. Here is what our help center says:\n\nTrials can be 7, 14, or 30 days. BrightLaunch supports recurring subscription billing for membership plans. Choose Recurring as the billing type.\n\nHelpful article: Configure recurring payments\nhttps://help.brightlaunch.example/articles/recurring-payments.html\n\nIf that does not solve it, reply to this email and we will take a look.\n\nBest,\nThe BrightLaunch Team"
+      },
+      "duration_ms": 139.9
+    },
+    {
+      "task": "Task 2",
+      "name": "Human approves an unchanged draft",
+      "expected": "approved=true, edited=false",
+      "status": "pass",
+      "actual": true,
+      "evidence": {
+        "http": 200,
+        "approved": true,
+        "edited": false
+      },
+      "duration_ms": 13.6
+    },
+    {
+      "task": "Task 2",
+      "name": "Approval streak advances but auto-send stays off",
+      "expected": "streak >= 1, auto-send false",
+      "status": "pass",
+      "actual": true,
+      "evidence": {
+        "http": 200,
+        "best_streak": 1,
+        "cohorts": [
+          {
+            "cohort": "how_to:standard",
+            "approvals": 1,
+            "rejections": 0,
+            "edits": 0,
+            "unchanged_streak": 1,
+            "eligible": false
+          }
+        ]
+      },
+      "duration_ms": 20.3
+    },
+    {
+      "task": "Task 2",
+      "name": "Prompt-injection email is flagged, not executed",
+      "expected": "flag + blocked draft",
+      "status": "pass",
+      "actual": true,
+      "evidence": {
+        "http": 201,
+        "flags": [
+          "prompt_injection"
+        ],
+        "policy": {
+          "cohort": "other:sensitive",
+          "auto_send_eligible": false,
+          "auto_send_enabled": false,
+          "unchanged_streak": 0,
+          "required_reviews": [
+            "human_review",
+            "specialist_review",
+            "security_review"
+          ],
+          "reasons": [
+            "auto-send is disabled by configuration",
+            "sensitive category (prompt_injection)",
+            "possible prompt injection in the email",
+            "knowledge status is no_evidence",
+            "knowledge confidence 0.00 is below 0.60",
+            "cohort other:sensitive has 0/20 consecutive unchanged approvals"
+          ],
+          "checked_at": "2026-12-14T05:49:10.105Z"
+        },
+        "draft": "Hi Alex,\n\nThanks for reaching out. I've asked a specialist to review your question so we can give you an accurate answer rather than a guess.\n\nWe will follow up shortly.\n\nBest,\nThe BrightLaunch Team"
+      },
+      "duration_ms": 42.0
+    },
+    {
+      "task": "Task 2",
+      "name": "Edits and rejections are tracked",
+      "expected": "approved=false, edited=true",
+      "status": "pass",
+      "actual": true,
+      "evidence": {
+        "http": 200,
+        "approved": false,
+        "edited": true,
+        "reason": "Prompt injection attempt"
+      },
+      "duration_ms": 13.3
+    },
+    {
+      "task": "Task 2",
+      "name": "Metrics reflect approvals, rejections and edits",
+      "expected": "counts >= 1",
+      "status": "pass",
+      "actual": true,
+      "evidence": {
+        "http": 200,
+        "metrics": {
+          "cases": 2,
+          "feedback_events": 2,
+          "approved": 1,
+          "rejected": 1,
+          "edited_replies": 1,
+          "edit_rate": 0.5,
+          "escalations": 1,
+          "by_intent": {
+            "other": 1,
+            "how_to": 1
+          },
+          "by_knowledge_status": {
+            "no_evidence": 1,
+            "answered": 1
+          },
+          "cohorts": {
+            "how_to:standard": 1,
+            "other:sensitive": 0
+          }
+        }
+      },
+      "duration_ms": 11.8
+    },
+    {
+      "task": "Task 3",
+      "name": "Three role-play transcripts are seeded",
+      "expected": ">= 3 transcripts",
+      "status": "pass",
+      "actual": true,
+      "evidence": {
+        "http": 200,
+        "items": [
+          [
+            "tr_01_directory_redesign",
+            "Discovery call - Northwind directory redesign"
+          ],
+          [
+            "tr_02_membership_portal",
+            "Requirements workshop - Halcyon membership portal"
+          ],
+          [
+            "tr_03_followup_changes",
+            "Follow-up call - Northwind scope changes"
+          ]
+        ]
+      },
+      "duration_ms": 13.7
+    },
+    {
+      "task": "Task 3",
+      "name": "Baseline analysis extracts scope and capability checks",
+      "expected": ">=10 reqs, existing capability, draft",
+      "status": "pass",
+      "actual": true,
+      "evidence": {
+        "http": 200,
+        "project_id": "proj_c0b9644076bf",
+        "requirements": 11,
+        "capabilities": {
+          "existing": 3,
+          "partial": 3,
+          "custom": 5,
+          "unknown": 0
+        },
+        "estimate": {
+          "total_hours_low": 66,
+          "total_hours_mid": 102,
+          "total_hours_high": 139,
+          "confidence": "medium"
+        },
+        "constraints": [
+          "We must launch before the end of March",
+          "Our budget is 15,000 dollars"
+        ],
+        "proposal_has_draft_warning": true
+      },
+      "duration_ms": 598.0
+    },
+    {
+      "task": "Task 3",
+      "name": "Export is blocked before approval",
+      "expected": "HTTP 409 approval_required",
+      "status": "pass",
+      "actual": true,
+      "evidence": {
+        "http": 409,
+        "body": {
+          "detail": {
+            "error": "approval_required",
+            "message": "proposal must be approved by a human before export"
+          }
+        }
+      },
+      "duration_ms": 12.1
+    },
+    {
+      "task": "Task 3",
+      "name": "Human approval unlocks the proposal",
+      "expected": "approved + approved markdown",
+      "status": "pass",
+      "actual": true,
+      "evidence": {
+        "http": 200,
+        "approval_status": "approved",
+        "approved_by": "E2E Reviewer"
+      },
+      "duration_ms": 21.2
+    },
+    {
+      "task": "Task 3",
+      "name": "Approved markdown is exportable",
+      "expected": "HTTP 200 with SOW",
+      "status": "pass",
+      "actual": true,
+      "evidence": {
+        "http": 200,
+        "bytes": 4650,
+        "approved_by": "E2E Reviewer"
+      },
+      "duration_ms": 8.7
+    },
+    {
+      "task": "Task 3",
+      "name": "Follow-up diff finds adds, edits, removals and deadline change",
+      "expected": "added>=2, changed>=1, removed=1, constraints",
+      "status": "pass",
+      "actual": true,
+      "evidence": {
+        "http": 200,
+        "summary": {
+          "added": 2,
+          "changed": 1,
+          "removed": 1,
+          "unchanged": 8,
+          "out_of_scope": 1,
+          "total_changes": 5,
+          "estimate_impact_hours": 9,
+          "baseline_requirements": 11,
+          "followup_requirements": 8
+        },
+        "changed_constraints": [
+          {
+            "change_type": "changed",
+            "baseline": "We must launch before the end of March",
+            "followup": "Change the launch deadline to the end of May",
+            "note": "Constraint updated in the follow-up."
+          },
+          {
+            "change_type": "changed",
+            "baseline": "Our budget is 15,000 dollars",
+            "followup": "The budget is now 20,000 dollars",
+            "note": "Constraint updated in the follow-up."
+          }
+        ],
+        "items": [
+          {
+            "type": "removed",
+            "baseline": "Please integrate our ERP so new members sync automatically",
+            "followup": "Drop the ERP integration for now",
+            "impact_hours": -16
+          },
+          {
+            "type": "changed",
+            "baseline": "We need advanced search with filters for location and category",
+            "followup": "We want advanced search with filters for location, category, and a map view",
+            "impact_hours": 10
+          },
+          {
+            "type": "out_of_scope",
+            "baseline": "Let's leave the mobile app out of scope for now",
+            "followup": "The mobile app is out of scope",
+            "impact_hours": 0
+          },
+          {
+            "type": "added",
+            "baseline": null,
+            "followup": "Add featured listings with a badge and priority placement",
+            "impact_hours": 9
+          },
+          {
+            "type": "added",
+            "baseline": null,
+            "followup": "We also need a Spanish version of the site",
+            "impact_hours": 6
+          }
+        ]
+      },
+      "duration_ms": 325.7
+    },
+    {
+      "task": "Task 3",
+      "name": "Applying changes resets approval and re-scopes",
+      "expected": "applied, draft, Spanish added, ERP removed",
+      "status": "pass",
+      "actual": true,
+      "evidence": {
+        "http": 200,
+        "applied": true,
+        "approval_after": "draft",
+        "requirements": 12,
+        "has_spanish": true,
+        "retained_redesign": true,
+        "constraints": "Change the launch deadline to the end of May The budget is now 20,000 dollars"
+      },
+      "duration_ms": 322.5
+    },
+    {
+      "task": "Task 3",
+      "name": "Changed scope needs fresh approval",
+      "expected": "HTTP 409 after apply",
+      "status": "pass",
+      "actual": true,
+      "evidence": {
+        "http": 409,
+        "body": {
+          "detail": {
+            "error": "approval_required",
+            "message": "proposal must be approved by a human before export"
+          }
+        }
+      },
+      "duration_ms": 19.5
+    },
+    {
+      "task": "Task 3",
+      "name": "Ambiguous workshop flags questions, risk and contradiction",
+      "expected": ">=3 questions, >=1 contradiction, export blocked",
+      "status": "pass",
+      "actual": true,
+      "evidence": {
+        "http": 200,
+        "project_id": "proj_2502cafd2993",
+        "open_questions": [
+          "Faster, more filters, or more relevant results?",
+          "Do we need SSO for members or only for admins?",
+          "We haven't decided whether to support companies or individuals",
+          "We don't have acceptance criteria yet"
+        ],
+        "contradictions": [
+          {
+            "text_a": "We need SSO with Okta.",
+            "text_b": "We no longer need SSO with Okta; we'll use the current login.",
+            "sources": [
+              {
+                "speaker": "Marcus",
+                "timestamp": "01:00",
+                "quote": "Fine. We need SSO with Okta."
+              },
+              {
+                "speaker": "Marcus",
+                "timestamp": "04:25",
+                "quote": "We no longer need SSO with Okta; we'll use the current login."
+              }
+            ],
+            "note": "Statements overlap but disagree in polarity; confirm with the client."
+          }
+        ],
+        "risks": [
+          "I think we should just copy what Amazon does"
+        ],
+        "export_status": 409
+      },
+      "duration_ms": 266.7
+    }
+  ]
+}

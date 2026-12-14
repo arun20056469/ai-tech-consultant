@@ -1,0 +1,100 @@
+name: ai-tech-consultant
+
+services:
+  knowledge-brain:
+    build: ./apps/knowledge-brain
+    environment:
+      KB_DB_PATH: /data/knowledge.db
+      CORS_ORIGINS: "*"
+      # ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # KNOWLEDGE_API_KEY: ${KNOWLEDGE_API_KEY:-}
+    volumes:
+      - kb-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  inbox-agent:
+    build:
+      context: .
+      dockerfile: apps/inbox-agent/Dockerfile
+    environment:
+      PORT: "3000"
+      KNOWLEDGE_API_BASE_URL: http://knowledge-brain:8000
+      INBOX_DATA_FILE: /data/inbox.json
+      EMAILS_FILE: /app/shared/fixtures/emails.json
+      AUTO_SEND_ENABLED: "false"
+      # ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    volumes:
+      - inbox-data:/data
+    depends_on:
+      knowledge-brain:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  meeting-to-sow:
+    build: ./apps/meeting-to-sow
+    environment:
+      MTS_DB_PATH: /data/meeting.db
+      TRANSCRIPTS_DIR: /app/fixtures/transcripts
+      KNOWLEDGE_API_BASE_URL: http://knowledge-brain:8000
+      CORS_ORIGINS: "*"
+      # ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # SOW_API_KEY: ${SOW_API_KEY:-}
+    volumes:
+      - sow-data:/data
+    depends_on:
+      knowledge-brain:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8100/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  seed:
+    image: curlimages/curl:8.11.0
+    depends_on:
+      knowledge-brain:
+        condition: service_healthy
+    restart: "no"
+    command:
+      - "-sS"
+      - "-X"
+      - "POST"
+      - "http://knowledge-brain:8000/v1/ingest"
+      - "-H"
+      - "content-type: application/json"
+      - "-d"
+      - '{"source":"fixtures"}'
+
+  web:
+    image: caddy:2-alpine
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./apps/web:/srv:ro
+    depends_on:
+      knowledge-brain:
+        condition: service_healthy
+      inbox-agent:
+        condition: service_healthy
+      meeting-to-sow:
+        condition: service_healthy
+      seed:
+        condition: service_completed_successfully
+
+volumes:
+  kb-data:
+  inbox-data:
+  sow-data:

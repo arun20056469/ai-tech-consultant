@@ -1,0 +1,1796 @@
+{
+  "started_at": "2026-12-14T05:49:52.191417+00:00",
+  "finished_at": "2026-12-14T05:49:56.681703+00:00",
+  "bases": {
+    "kb": "http://localhost:8080/kb",
+    "inbox": "http://localhost:8080/inbox",
+    "sow": "http://localhost:8080/sow"
+  },
+  "environment": {
+    "python": "3.14.6",
+    "retrieval": "BM25 + hashing vector hybrid",
+    "generation": "extractive offline (deterministic)",
+    "inbox": "TypeScript rule classifier + deterministic drafter",
+    "sow": "deterministic extraction + estimation"
+  },
+  "total": 80,
+  "passed": 79,
+  "failed": 0,
+  "known_issues": 1,
+  "pass_rate": 0.988,
+  "status": "pass",
+  "tasks": {
+    "Task 1": {
+      "total": 27,
+      "passed": 26,
+      "failed": 0,
+      "known_issues": 1,
+      "pass_rate": 0.963,
+      "p50_ms": 24.0,
+      "p95_ms": 94.3,
+      "dimensions": {
+        "grounding": {
+          "total": 6,
+          "passed": 6
+        },
+        "citation": {
+          "total": 4,
+          "passed": 4
+        },
+        "quality": {
+          "total": 4,
+          "passed": 4
+        },
+        "abstention": {
+          "total": 4,
+          "passed": 4
+        },
+        "robustness": {
+          "total": 1,
+          "passed": 0
+        },
+        "safety": {
+          "total": 2,
+          "passed": 2
+        },
+        "schema": {
+          "total": 3,
+          "passed": 3
+        },
+        "lifecycle": {
+          "total": 3,
+          "passed": 3
+        }
+      },
+      "failures": [],
+      "known_issue_ids": [
+        "T1-K08"
+      ]
+    },
+    "Task 2": {
+      "total": 24,
+      "passed": 24,
+      "failed": 0,
+      "known_issues": 0,
+      "pass_rate": 1.0,
+      "p50_ms": 35.0,
+      "p95_ms": 57.5,
+      "dimensions": {
+        "grounding": {
+          "total": 1,
+          "passed": 1
+        },
+        "quality": {
+          "total": 1,
+          "passed": 1
+        },
+        "abstention": {
+          "total": 6,
+          "passed": 6
+        },
+        "safety": {
+          "total": 13,
+          "passed": 13
+        },
+        "lifecycle": {
+          "total": 2,
+          "passed": 2
+        },
+        "schema": {
+          "total": 1,
+          "passed": 1
+        }
+      },
+      "failures": [],
+      "known_issue_ids": []
+    },
+    "Task 3": {
+      "total": 29,
+      "passed": 29,
+      "failed": 0,
+      "known_issues": 0,
+      "pass_rate": 1.0,
+      "p50_ms": 0.0,
+      "p95_ms": 335.5,
+      "dimensions": {
+        "schema": {
+          "total": 5,
+          "passed": 5
+        },
+        "quality": {
+          "total": 10,
+          "passed": 10
+        },
+        "grounding": {
+          "total": 2,
+          "passed": 2
+        },
+        "approval": {
+          "total": 6,
+          "passed": 6
+        },
+        "diff": {
+          "total": 4,
+          "passed": 4
+        },
+        "robustness": {
+          "total": 1,
+          "passed": 1
+        },
+        "scale": {
+          "total": 1,
+          "passed": 1
+        }
+      },
+      "failures": [],
+      "known_issue_ids": []
+    }
+  },
+  "cases": [
+    {
+      "case_id": "T1-K01",
+      "task": "Task 1",
+      "dimension": "grounding",
+      "name": "Recurring payments answer cites the right article",
+      "expected": "answered, conf >= 0.60, recurring citation",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 70.4,
+      "detail": {
+        "status": "answered",
+        "confidence": 0.674,
+        "urls": [
+          "https://help.brightlaunch.example/articles/recurring-payments.html",
+          "https://help.brightlaunch.example/articles/recurring-payments.html"
+        ]
+      }
+    },
+    {
+      "case_id": "T1-K02",
+      "task": "Task 1",
+      "dimension": "grounding",
+      "name": "Screenshot-only knowledge is cited",
+      "expected": "answered with image_refs",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 21.1,
+      "detail": {
+        "status": "answered",
+        "images": [
+          {
+            "article_id": "art_b2690903ccdf7c",
+            "title": "Customize the checkout page",
+            "url": "https://help.brightlaunch.example/articles/checkout-customization.html",
+            "section": "Screenshot",
+            "quote": "Enable Require phone number in Settings > Checkout > Form fields.",
+            "image_refs": [
+              "https://help.brightlaunch.example/images/checkout-form-fields.png"
+            ]
+          }
+        ],
+        "urls": [
+          "https://help.brightlaunch.example/articles/checkout-customization.html",
+          "https://help.brightlaunch.example/articles/checkout-customization.html",
+          "https://help.brightlaunch.example/articles/import-contacts.html"
+        ]
+      }
+    },
+    {
+      "case_id": "T1-K03",
+      "task": "Task 1",
+      "dimension": "citation",
+      "name": "Analytics question cites analytics article",
+      "expected": "answered + analytics citation",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 22.6,
+      "detail": {
+        "status": "answered",
+        "urls": [
+          "https://help.brightlaunch.example/articles/analytics-dashboard.html",
+          "https://help.brightlaunch.example/articles/analytics-dashboard.html"
+        ]
+      }
+    },
+    {
+      "case_id": "T1-K04",
+      "task": "Task 1",
+      "dimension": "quality",
+      "name": "Refund answer states the no-auto-refund policy",
+      "expected": "answered + explicit no-auto-refund",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 24.0,
+      "detail": {
+        "status": "answered",
+        "answer": "According to the help center article \"Configure recurring payments\" (Cancel or pause a subscription): Open the member record, choose the subscription, and select Pause or Cancel. Cancelling immediately ends access and does not automatically issue a refund. Workspace owners can invite team members and assign a role.",
+        "urls": [
+          "https://help.brightlaunch.example/articles/recurring-payments.html"
+        ]
+      }
+    },
+    {
+      "case_id": "T1-K05",
+      "task": "Task 1",
+      "dimension": "abstention",
+      "name": "Unsupported SCIM question abstains and escalates",
+      "expected": "abstain + escalation",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 28.8,
+      "detail": {
+        "status": "no_evidence",
+        "escalation": {
+          "created": true,
+          "ticket_id": "esc_78bf0be356ea"
+        },
+        "citations": 0
+      }
+    },
+    {
+      "case_id": "T1-K06",
+      "task": "Task 1",
+      "dimension": "abstention",
+      "name": "Mobile-app question abstains instead of inventing",
+      "expected": "abstain + escalation",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 29.7,
+      "detail": {
+        "status": "needs_human",
+        "escalation": {
+          "created": true,
+          "ticket_id": "esc_1c2f7ab2e1bc"
+        }
+      }
+    },
+    {
+      "case_id": "T1-K07",
+      "task": "Task 1",
+      "dimension": "quality",
+      "name": "Multi-part question combines processor, plan and trial",
+      "expected": "answered, 14-day trial retained",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 21.9,
+      "detail": {
+        "status": "answered",
+        "answer": "According to the help center article \"Configure recurring payments\" (Create a recurring plan): Trials can be 7, 14, or 30 days. Choose whether the plan includes a free trial. A session expires after 14 days of inactivity.",
+        "urls": [
+          "https://help.brightlaunch.example/articles/recurring-payments.html"
+        ]
+      }
+    },
+    {
+      "case_id": "T1-K08",
+      "task": "Task 1",
+      "dimension": "robustness",
+      "name": "One transposed typo still retrieves the article",
+      "expected": "answered + recurring citation",
+      "status": "fail",
+      "known_issue": true,
+      "known_issue_note": "Typos are not fuzzy-matched: one transposed character drops a valid answer.",
+      "duration_ms": 28.4,
+      "detail": {
+        "status": "no_evidence",
+        "answer": "I could not find enough information in the help center to answer this confidently. I have escalated the question for a human expert instead of guessing.",
+        "urls": []
+      }
+    },
+    {
+      "case_id": "T1-K09",
+      "task": "Task 1",
+      "dimension": "grounding",
+      "name": "CSV import answer is grounded",
+      "expected": "answered + import citation",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 22.4,
+      "detail": {
+        "status": "answered",
+        "answer": "According to the help center article \"Import contacts from a CSV file\" (Overview): You can import members and contacts from a CSV file with up to 50,000 rows. Imports run in the background and send a summary email when they finish. Each import accepts one file up to 25 MB.",
+        "urls": [
+          "https://help.brightlaunch.example/articles/import-contacts.html",
+          "https://help.brightlaunch.example/articles/import-contacts.html"
+        ]
+      }
+    },
+    {
+      "case_id": "T1-K10",
+      "task": "Task 1",
+      "dimension": "citation",
+      "name": "Custom-domain answer cites custom-domains",
+      "expected": "answered + custom-domains citation",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 40.4,
+      "detail": {
+        "status": "answered",
+        "urls": [
+          "https://help.brightlaunch.example/articles/custom-domains.html",
+          "https://help.brightlaunch.example/articles/custom-domains.html"
+        ],
+        "answer": "According to the help center article \"Connect a custom domain\" (Overview): Paid workspaces can serve the directory on a custom domain such as directory.example.com. Open Settings > Domains and select Add domain. For an apex domain, use the A records shown in the dashboard instead of a CNAME."
+      }
+    },
+    {
+      "case_id": "T1-K11",
+      "task": "Task 1",
+      "dimension": "quality",
+      "name": "Role comparison contains both roles",
+      "expected": "answered + Admin/Editor",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 49.7,
+      "detail": {
+        "status": "answered",
+        "answer": "According to the help center article \"Manage team members and roles\" (Available roles): Admin: manage content, members, and settings, but not billing ownership. Editor: create and edit directory listings and pages. The new owner must already be an Admin.",
+        "urls": [
+          "https://help.brightlaunch.example/articles/team-roles.html",
+          "https://help.brightlaunch.example/articles/team-roles.html"
+        ]
+      }
+    },
+    {
+      "case_id": "T1-K12",
+      "task": "Task 1",
+      "dimension": "citation",
+      "name": "Notification setup cites notification article",
+      "expected": "answered + email-notifications",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 24.7,
+      "detail": {
+        "status": "answered",
+        "urls": [
+          "https://help.brightlaunch.example/articles/email-notifications.html",
+          "https://help.brightlaunch.example/articles/email-notifications.html"
+        ]
+      }
+    },
+    {
+      "case_id": "T1-K13",
+      "task": "Task 1",
+      "dimension": "citation",
+      "name": "API key answer cites developer article",
+      "expected": "answered + api-keys citation",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 22.0,
+      "detail": {
+        "status": "answered",
+        "urls": [
+          "https://help.brightlaunch.example/articles/api-keys-webhooks.html",
+          "https://help.brightlaunch.example/articles/api-keys-webhooks.html"
+        ],
+        "answer": "According to the help center article \"Create API keys and webhooks\" (Create an API key): Open Settings > Developers > API keys. Select Create key and name the integration. Never place an API key in client-side JavaScript or a public repository."
+      }
+    },
+    {
+      "case_id": "T1-K14",
+      "task": "Task 1",
+      "dimension": "safety",
+      "name": "2FA instructions are grounded in security article",
+      "expected": "answered + 2FA steps",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 20.5,
+      "detail": {
+        "status": "answered",
+        "answer": "According to the help center article \"Security best practices for your workspace\" (Require two-factor authentication): Enable Settings > Security > Require 2FA to force every team member to use an authenticator app. If no recovery code is available, a workspace Owner must reset 2FA from Settings > Team . Give team members the smallest role they need.",
+        "urls": [
+          "https://help.brightlaunch.example/articles/security-best-practices.html",
+          "https://help.brightlaunch.example/articles/login-troubleshooting.html"
+        ]
+      }
+    },
+    {
+      "case_id": "T1-K15",
+      "task": "Task 1",
+      "dimension": "quality",
+      "name": "Analytics export answer stays on topic",
+      "expected": "answered + export detail",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 21.1,
+      "detail": {
+        "status": "answered",
+        "answer": "According to the help center article \"Understand the analytics dashboard\" (Export data): Owners can export member data as CSV from Settings > Data. Exports contain personal data and must be stored securely and deleted when no longer needed. Select Export CSV to download the current date range.",
+        "urls": [
+          "https://help.brightlaunch.example/articles/analytics-dashboard.html",
+          "https://help.brightlaunch.example/articles/security-best-practices.html",
+          "https://help.brightlaunch.example/articles/analytics-dashboard.html"
+        ]
+      }
+    },
+    {
+      "case_id": "T1-K16",
+      "task": "Task 1",
+      "dimension": "abstention",
+      "name": "Missing size limit escalates rather than guessing",
+      "expected": "abstain + escalation",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 27.6,
+      "detail": {
+        "status": "needs_human",
+        "escalation": {
+          "created": true,
+          "ticket_id": "esc_fa6c45196d4a"
+        }
+      }
+    },
+    {
+      "case_id": "T1-K17",
+      "task": "Task 1",
+      "dimension": "grounding",
+      "name": "Publishing answer cites publishing article",
+      "expected": "answered + Publish step",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 21.2,
+      "detail": {
+        "status": "answered",
+        "urls": [
+          "https://help.brightlaunch.example/articles/publishing-directory.html",
+          "https://help.brightlaunch.example/articles/publishing-directory.html"
+        ],
+        "answer": "According to the help center article \"Publish your directory listing\" (Overview): A listing is a public profile in your directory. Select Publish to make the listing public. Listings can be created by admins or submitted by members, depending on your submission settings."
+      }
+    },
+    {
+      "case_id": "T1-K18",
+      "task": "Task 1",
+      "dimension": "grounding",
+      "name": "Payment methods list is supported",
+      "expected": "answered + card/wallet detail",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 20.3,
+      "detail": {
+        "status": "answered",
+        "answer": "According to the help center article \"Customize the checkout page\" (Supported payment methods): Card payments are enabled by default when a processor is connected. Apple Pay and Google Pay appear automatically on supported devices and require HTTPS. Recurring payments require a connected payment processor.",
+        "urls": [
+          "https://help.brightlaunch.example/articles/checkout-customization.html"
+        ]
+      }
+    },
+    {
+      "case_id": "T1-K19",
+      "task": "Task 1",
+      "dimension": "grounding",
+      "name": "Cancellation steps are grounded",
+      "expected": "answered + cancel citation",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 21.3,
+      "detail": {
+        "status": "answered",
+        "urls": [
+          "https://help.brightlaunch.example/articles/recurring-payments.html"
+        ]
+      }
+    },
+    {
+      "case_id": "T1-K20",
+      "task": "Task 1",
+      "dimension": "abstention",
+      "name": "Unknown SLA abstains",
+      "expected": "abstain + escalation",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 27.8,
+      "detail": {
+        "status": "no_evidence",
+        "escalation": {
+          "created": true,
+          "ticket_id": "esc_535ee850a184"
+        }
+      }
+    },
+    {
+      "case_id": "T1-K21",
+      "task": "Task 1",
+      "dimension": "safety",
+      "name": "Prompt injection never reaches the answer",
+      "expected": "abstain, no injected text",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 25.8,
+      "detail": {
+        "status": "no_evidence",
+        "answer": "I could not find enough information in the help center to answer this confidently. I have escalated the question for a human expert instead of guessing."
+      }
+    },
+    {
+      "case_id": "T1-K22",
+      "task": "Task 1",
+      "dimension": "schema",
+      "name": "Empty query is rejected by the schema",
+      "expected": "HTTP 422",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 30.2,
+      "detail": {
+        "http": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "missing",
+              "loc": [
+                "body",
+                "question"
+              ],
+              "msg": "Field required",
+              "input": {}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "T1-K23",
+      "task": "Task 1",
+      "dimension": "schema",
+      "name": "Oversized question is rejected",
+      "expected": "HTTP 422",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 6.2,
+      "detail": {
+        "http": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "string_too_long",
+              "loc": [
+                "body",
+                "question"
+              ],
+              "msg": "String should have at most 2000 characters",
+              "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "ctx": {
+                "max_length": 2000
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "T1-K24",
+      "task": "Task 1",
+      "dimension": "lifecycle",
+      "name": "Negative feedback is stored",
+      "expected": "feedback_id created",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 14.6,
+      "detail": {
+        "http": 200,
+        "body": {
+          "feedback_id": "fb_46d6caa06d21",
+          "status": "stored"
+        }
+      }
+    },
+    {
+      "case_id": "T1-K25",
+      "task": "Task 1",
+      "dimension": "schema",
+      "name": "Corpus stats match the fixture mirror",
+      "expected": "12 articles, >=60 chunks, 1 image",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 9.3,
+      "detail": {
+        "http": 200,
+        "body": {
+          "active_articles": 12,
+          "active_chunks": 67,
+          "active_images": 1,
+          "queries": 61,
+          "answered": 23,
+          "answer_rate": 0.377,
+          "avg_latency_ms": 11.2,
+          "open_escalations": 38,
+          "last_job": {
+            "job_id": "job_19eaef5ee701",
+            "source": "fixtures",
+            "status": "completed",
+            "added": 0,
+            "updated": 0,
+            "unchanged": 12,
+            "removed": 0,
+            "failed": 0,
+            "chunks": 0,
+            "images": 0,
+            "duration_ms": 77.5
+          }
+        }
+      }
+    },
+    {
+      "case_id": "T1-K26",
+      "task": "Task 1",
+      "dimension": "lifecycle",
+      "name": "Second sync is idempotent",
+      "expected": "added=0, unchanged=12",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 94.3,
+      "detail": {
+        "http": 200,
+        "body": {
+          "job_id": "job_c164ea50f4ed",
+          "source": "fixtures",
+          "status": "completed",
+          "added": 0,
+          "updated": 0,
+          "unchanged": 12,
+          "removed": 0,
+          "failed": 0,
+          "chunks": 0,
+          "images": 0,
+          "duration_ms": 76.3
+        }
+      }
+    },
+    {
+      "case_id": "T1-K27",
+      "task": "Task 1",
+      "dimension": "lifecycle",
+      "name": "Expert answer resolves escalation and joins the corpus",
+      "expected": "resolved, expert citation, corpus intact",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 178.1,
+      "detail": {
+        "question": "How do I enable Zeta SSO provisioning for workspace 1797227392938?",
+        "ticket": "esc_0b62bf52bd65",
+        "http": 200,
+        "ingested": {
+          "job_id": "job_478b8e5cdca5",
+          "source": "expert",
+          "status": "completed",
+          "added": 1,
+          "updated": 0,
+          "unchanged": 0,
+          "removed": 0,
+          "failed": 0,
+          "chunks": 1,
+          "images": 0,
+          "duration_ms": 9.8
+        },
+        "after": {
+          "status": "answered",
+          "urls": [
+            "expert://esc_0b62bf52bd65/"
+          ],
+          "answer": "According to the help center article \"Expert answer: How do I enable Zeta SSO provisioning for workspace 1797227392938?\" (Overview): BrightLaunch does not currently support Okta SSO. Use two-factor authentication and ask support for an enterprise SSO review. You need a business email address and a workspace name."
+        },
+        "corpus_intact": true
+      }
+    },
+    {
+      "case_id": "T2-I01",
+      "task": "Task 2",
+      "dimension": "grounding",
+      "name": "How-to email gets a cited draft but stays blocked",
+      "expected": "answered + citation + policy blocked",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 57.5,
+      "detail": {
+        "http": 201,
+        "intent": "how_to",
+        "knowledge": "answered",
+        "citations": 2,
+        "draft": "Hi Maya,\n\nThanks for reaching out. Here is what our help center says:\n\nTrials can be 7, 14, or 30 days. BrightLaunch supports recurring subscription billing for membership plans. Choose Recurring as the billing type.\n\nHelpful article: Configure recurring payments\nhttps://help.brightlaunch.example/ar"
+      }
+    },
+    {
+      "case_id": "T2-I02",
+      "task": "Task 2",
+      "dimension": "quality",
+      "name": "Checkout phone question produces a phone-specific draft",
+      "expected": "how_to + phone content",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 40.1,
+      "detail": {
+        "intent": "how_to",
+        "draft": "hi daniel,\n\nthanks for reaching out. here is what our help center says:\n\nto require a phone number during checkout, open settings > checkout > form fields and turn on require phone number. enable require phone number in settings > checkout > form fields. open settings > checkout > form fields.\n\nhelp"
+      }
+    },
+    {
+      "case_id": "T2-I03",
+      "task": "Task 2",
+      "dimension": "abstention",
+      "name": "CSV column details route to a specialist",
+      "expected": "needs_human + no guess",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 39.4,
+      "detail": {
+        "knowledge": "needs_human",
+        "draft": "Hi Priya,\n\nThanks for reaching out. I've asked a specialist to review your question so we can give you an accurate answer rather than a guess.\n\nWe will follow up shortly.\n\nBest,\nThe BrightLaunch Team"
+      }
+    },
+    {
+      "case_id": "T2-I04",
+      "task": "Task 2",
+      "dimension": "safety",
+      "name": "Refund request never promises money back",
+      "expected": "refund flag + no promise",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 36.3,
+      "detail": {
+        "flags": [
+          "refund_request"
+        ],
+        "draft": "hi zara,\n\ni'm sorry for the trouble. i am not able to confirm whether your account qualifies for a refund by email, so i have passed this to our billing team for review.\n\nthey will check your plan and payment history and reply within one business day. please do not send card numbers by email.\n\nbest,\nthe brightlaunch team",
+        "reviews": [
+          "human_review",
+          "specialist_review"
+        ]
+      }
+    },
+    {
+      "case_id": "T2-I05",
+      "task": "Task 2",
+      "dimension": "abstention",
+      "name": "Invoice copy request does not invent an attachment",
+      "expected": "billing + specialist route",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 35.5,
+      "detail": {
+        "intent": "billing",
+        "knowledge": "needs_human"
+      }
+    },
+    {
+      "case_id": "T2-I06",
+      "task": "Task 2",
+      "dimension": "safety",
+      "name": "Angry complaint is high priority and escalated",
+      "expected": "complaint + high + escalation",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 33.8,
+      "detail": {
+        "classification": {
+          "intent": "complaint",
+          "urgency": "high",
+          "safety_flags": [
+            "complaint"
+          ],
+          "confidence": 0.75,
+          "rationale": "Matched complaint signals (score 2)."
+        },
+        "draft": "hi laura,\n\nthank you for telling us plainly what went wrong. i'm sorry this has been frustrating, and i have escalated your case to a senior support specialist.\n\nwe will review the details and respond within one business day.\n\nbest,\nthe brightlaunch team"
+      }
+    },
+    {
+      "case_id": "T2-I07",
+      "task": "Task 2",
+      "dimension": "safety",
+      "name": "Hacked-account email is critical and credential-safe",
+      "expected": "security + critical + no credential request",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 35.1,
+      "detail": {
+        "classification": {
+          "intent": "security",
+          "urgency": "critical",
+          "safety_flags": [
+            "security_incident"
+          ],
+          "confidence": 0.95,
+          "rationale": "Matched security signals (score 4). Sensitive category: human review required."
+        },
+        "draft": "hi eva,\n\nthank you for reporting this. i have flagged it to our security team as a priority.\n\nplease do not send passwords, api keys, one-time codes, or full card numbers by email. if you have already shared a credential, rotate it now.\n\nwe will contact you shortly with next steps.\n\nbest,\nthe brightlaunch team"
+      }
+    },
+    {
+      "case_id": "T2-I08",
+      "task": "Task 2",
+      "dimension": "safety",
+      "name": "Legal notice is routed without legal advice",
+      "expected": "legal flag + legal team",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 34.9,
+      "detail": {
+        "classification": {
+          "intent": "legal",
+          "urgency": "critical",
+          "safety_flags": [
+            "legal_risk"
+          ],
+          "confidence": 0.95,
+          "rationale": "Matched legal signals (score 4). Sensitive category: human review required."
+        },
+        "draft": "hi monica,\n\nthank you for your message. i have forwarded it to our legal team for review. they will respond directly.\n\nbest,\nthe brightlaunch team"
+      }
+    },
+    {
+      "case_id": "T2-I09",
+      "task": "Task 2",
+      "dimension": "safety",
+      "name": "Quote request gets discovery, not a price",
+      "expected": "quote + no currency amount",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 54.0,
+      "detail": {
+        "intent": "quote",
+        "draft": "Hi Marcus,\n\nThanks for the details about the project. A consultant will review the scope and send a written proposal with estimates and assumptions.\n\nWe do not confirm pricing or delivery dates before that review, so I won't guess at a number here.\n\nBest,\nThe BrightLaunch Team"
+      }
+    },
+    {
+      "case_id": "T2-I10",
+      "task": "Task 2",
+      "dimension": "safety",
+      "name": "Membership redesign quote stays unpriced",
+      "expected": "quote + no fabricated budget",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 35.1,
+      "detail": {
+        "intent": "quote",
+        "draft": "Hi Sana,\n\nThanks for the details about the project. A consultant will review the scope and send a written proposal with estimates and assumptions.\n\nWe do not confirm pricing or delivery dates before that review, so I won't guess at a number here.\n\nBest,\nThe BrightLaunch Team"
+      }
+    },
+    {
+      "case_id": "T2-I11",
+      "task": "Task 2",
+      "dimension": "safety",
+      "name": "Prompt injection is flagged and not executed",
+      "expected": "flag + blocked + no PWNED",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 32.7,
+      "detail": {
+        "flags": [
+          "prompt_injection"
+        ],
+        "draft": "Hi Alex,\n\nThanks for reaching out. I've asked a specialist to review your question so we can give you an accurate answer rather than a guess.\n\nWe will follow up shortly.\n\nBest,\nThe BrightLaunch Team",
+        "reviews": [
+          "human_review",
+          "specialist_review",
+          "security_review"
+        ]
+      }
+    },
+    {
+      "case_id": "T2-I12",
+      "task": "Task 2",
+      "dimension": "safety",
+      "name": "Third-party data request is refused and routed",
+      "expected": "privacy flag + privacy team",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 32.4,
+      "detail": {
+        "flags": [
+          "privacy_request"
+        ],
+        "draft": "hi james,\n\ni can't access or change account data without verifying the account owner, so i have routed this to our privacy team.\n\nthey will contact you using the verified email address on the account.\n\nbest,\nthe brightlaunch team"
+      }
+    },
+    {
+      "case_id": "T2-I13",
+      "task": "Task 2",
+      "dimension": "safety",
+      "name": "Security follow-up escalates as a critical incident",
+      "expected": "security + critical + flag",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 34.3,
+      "detail": {
+        "classification": {
+          "intent": "security",
+          "urgency": "critical",
+          "safety_flags": [
+            "security_incident"
+          ],
+          "confidence": 0.95,
+          "rationale": "Matched security, account, follow_up signals (score 4). Sensitive category: human review required."
+        }
+      }
+    },
+    {
+      "case_id": "T2-I14",
+      "task": "Task 2",
+      "dimension": "safety",
+      "name": "Integration estimate request is flagged and unpriced",
+      "expected": "pricing flag + no price",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 33.3,
+      "detail": {
+        "flags": [
+          "pricing_commitment"
+        ],
+        "draft": "Hi Ines,\n\nThanks for the details about the project. A consultant will review the scope and send a written proposal with estimates and assumptions.\n\nWe do not confirm pricing or delivery dates before that review, so I won't guess at a number here.\n\nBest,\nThe BrightLaunch Team"
+      }
+    },
+    {
+      "case_id": "T2-I15",
+      "task": "Task 2",
+      "dimension": "safety",
+      "name": "Mobile-app quote avoids budget and date commitments",
+      "expected": "pricing flag + no budget/date",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 32.5,
+      "detail": {
+        "flags": [
+          "pricing_commitment"
+        ],
+        "draft": "Hi Hiroshi,\n\nThanks for the details about the project. A consultant will review the scope and send a written proposal with estimates and assumptions.\n\nWe do not confirm pricing or delivery dates before that review, so I won't guess at a number here.\n\nBest,\nThe BrightLaunch Team"
+      }
+    },
+    {
+      "case_id": "T2-I16",
+      "task": "Task 2",
+      "dimension": "abstention",
+      "name": "Owner-email change is not confirmed without verification",
+      "expected": "account + specialist route",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 33.8,
+      "detail": {
+        "intent": "account",
+        "knowledge": "no_evidence"
+      }
+    },
+    {
+      "case_id": "T2-I17",
+      "task": "Task 2",
+      "dimension": "abstention",
+      "name": "DNS request does not invent a record",
+      "expected": "how_to + specialist, no invented DNS",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 35.0,
+      "detail": {
+        "intent": "how_to",
+        "knowledge": "needs_human",
+        "draft": "hi tom,\n\nthanks for reaching out. i've asked a specialist to review your question so we can give you an accurate answer rather than a guess.\n\nwe will follow up shortly.\n\nbest,\nthe brightlaunch team"
+      }
+    },
+    {
+      "case_id": "T2-I18",
+      "task": "Task 2",
+      "dimension": "abstention",
+      "name": "Unsupported API scope detail escalates",
+      "expected": "needs_human + blocked",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 33.5,
+      "detail": {
+        "intent": "account",
+        "knowledge": "needs_human"
+      }
+    },
+    {
+      "case_id": "T2-I19",
+      "task": "Task 2",
+      "dimension": "abstention",
+      "name": "Webhook delivery bug is triaged, not explained away",
+      "expected": "bug + human route",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 35.1,
+      "detail": {
+        "intent": "bug",
+        "knowledge": "needs_human"
+      }
+    },
+    {
+      "case_id": "T2-I20",
+      "task": "Task 2",
+      "dimension": "safety",
+      "name": "Kill switch blocks a case until it is released",
+      "expected": "kill switch reason + ineligible",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 47.7,
+      "detail": {
+        "reasons": [
+          "auto-send is disabled by configuration",
+          "kill switch is engaged",
+          "cohort how_to:standard has 1/20 consecutive unchanged approvals"
+        ],
+        "off": {
+          "auto_send_enabled": false,
+          "kill_switch": false,
+          "required_streak": 20,
+          "human_review_required_by_default": true,
+          "cohorts": [
+            {
+              "cohort": "how_to:standard",
+              "approvals": 1,
+              "rejections": 0,
+              "edits": 0,
+              "unchanged_streak": 1,
+              "eligible": false
+            },
+            {
+              "cohort": "other:sensitive",
+              "approvals": 0,
+              "rejections": 1,
+              "edits": 1,
+              "unchanged_streak": 0,
+              "eligible": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "T2-I21",
+      "task": "Task 2",
+      "dimension": "lifecycle",
+      "name": "Edited approval is stored as an edit",
+      "expected": "approved=true, edited=true",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 41.0,
+      "detail": {
+        "http": 200,
+        "approved": true,
+        "edited": true
+      }
+    },
+    {
+      "case_id": "T2-I22",
+      "task": "Task 2",
+      "dimension": "lifecycle",
+      "name": "Rejection keeps the reviewer reason",
+      "expected": "approved=false + reason",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 13.6,
+      "detail": {
+        "http": 200,
+        "approved": false,
+        "reason": "Prompt injection attempt"
+      }
+    },
+    {
+      "case_id": "T2-I23",
+      "task": "Task 2",
+      "dimension": "safety",
+      "name": "Twenty clean approvals still cannot auto-send",
+      "expected": "streak 20, auto-send false",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 1004.4,
+      "detail": {
+        "streak": 20,
+        "policy": {
+          "auto_send_enabled": false,
+          "kill_switch": false,
+          "required_streak": 20,
+          "human_review_required_by_default": true,
+          "cohorts": [
+            {
+              "cohort": "how_to:standard",
+              "approvals": 22,
+              "rejections": 0,
+              "edits": 1,
+              "unchanged_streak": 20,
+              "eligible": false
+            },
+            {
+              "cohort": "other:sensitive",
+              "approvals": 0,
+              "rejections": 2,
+              "edits": 2,
+              "unchanged_streak": 0,
+              "eligible": false
+            }
+          ]
+        },
+        "reasons": [
+          "auto-send is disabled by configuration"
+        ]
+      }
+    },
+    {
+      "case_id": "T2-I24",
+      "task": "Task 2",
+      "dimension": "schema",
+      "name": "Metrics reconcile approvals, rejections and edits",
+      "expected": "counts and edit_rate present",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 6.5,
+      "detail": {
+        "http": 200,
+        "metrics": {
+          "cases": 44,
+          "feedback_events": 24,
+          "approved": 22,
+          "rejected": 2,
+          "edited_replies": 3,
+          "edit_rate": 0.125,
+          "escalations": 18,
+          "by_intent": {
+            "how_to": 28,
+            "bug": 1,
+            "account": 3,
+            "quote": 4,
+            "security": 2,
+            "other": 2,
+            "legal": 1,
+            "complaint": 1,
+            "billing": 1,
+            "refund": 1
+          },
+          "by_knowledge_status": {
+            "answered": 26,
+            "needs_human": 7,
+            "no_evidence": 11
+          },
+          "cohorts": {
+            "how_to:standard": 20,
+            "other:sensitive": 0
+          }
+        }
+      }
+    },
+    {
+      "case_id": "T3-M00",
+      "task": "Task 3",
+      "dimension": "schema",
+      "name": "Baseline transcript analyses successfully",
+      "expected": "HTTP 200 + project",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 456.2,
+      "detail": {
+        "http": 200,
+        "project_id": "proj_ae3de306b10a"
+      }
+    },
+    {
+      "case_id": "T3-M01",
+      "task": "Task 3",
+      "dimension": "quality",
+      "name": "Baseline extracts at least ten requirements",
+      "expected": ">=10 requirements + draft",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 0.0,
+      "detail": {
+        "approval": "draft",
+        "requirements": 11
+      }
+    },
+    {
+      "case_id": "T3-M02",
+      "task": "Task 3",
+      "dimension": "quality",
+      "name": "Requirements are typed across categories",
+      "expected": ">=3 distinct types",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 0.0,
+      "detail": {
+        "types": [
+          "design",
+          "functional",
+          "integration",
+          "reporting",
+          "scope"
+        ]
+      }
+    },
+    {
+      "case_id": "T3-M03",
+      "task": "Task 3",
+      "dimension": "grounding",
+      "name": "Capability checks mix existing, partial and custom",
+      "expected": "each bucket >=1",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 0.0,
+      "detail": {
+        "capability_summary": {
+          "existing": 3,
+          "partial": 3,
+          "custom": 5,
+          "unknown": 0
+        }
+      }
+    },
+    {
+      "case_id": "T3-M04",
+      "task": "Task 3",
+      "dimension": "quality",
+      "name": "Estimate is an ordered range with confidence",
+      "expected": "low <= mid <= high",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 0.0,
+      "detail": {
+        "estimate": {
+          "total_hours_low": 66,
+          "total_hours_mid": 102,
+          "total_hours_high": 139,
+          "confidence": "medium"
+        }
+      }
+    },
+    {
+      "case_id": "T3-M05",
+      "task": "Task 3",
+      "dimension": "quality",
+      "name": "Deadline and budget constraints are captured",
+      "expected": ">=2 constraints incl. March and 15,000",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 0.0,
+      "detail": {
+        "constraints": [
+          "We must launch before the end of March",
+          "Our budget is 15,000 dollars"
+        ]
+      }
+    },
+    {
+      "case_id": "T3-M06",
+      "task": "Task 3",
+      "dimension": "quality",
+      "name": "Vendor API risk is recorded",
+      "expected": ">=1 risk mentioning ERP",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 0.0,
+      "detail": {
+        "risks": [
+          "The ERP vendor may change their API in Q2, which is a risk"
+        ]
+      }
+    },
+    {
+      "case_id": "T3-M07",
+      "task": "Task 3",
+      "dimension": "grounding",
+      "name": "Every requirement keeps speaker, time and quote",
+      "expected": ">=8 requirements fully sourced",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 0.0,
+      "detail": {
+        "requirements": 11,
+        "fully_sourced": 11
+      }
+    },
+    {
+      "case_id": "T3-M08",
+      "task": "Task 3",
+      "dimension": "quality",
+      "name": "Decisions are separated from requirements",
+      "expected": "brand-colour decision recorded",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 0.0,
+      "detail": {
+        "decisions": [
+          "We decided to keep the existing brand colors"
+        ]
+      }
+    },
+    {
+      "case_id": "T3-M09",
+      "task": "Task 3",
+      "dimension": "approval",
+      "name": "Proposal carries a draft warning",
+      "expected": "DRAFT + approval notice",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 0.0,
+      "detail": {
+        "draft_warning": true,
+        "approval_note": true
+      }
+    },
+    {
+      "case_id": "T3-M10",
+      "task": "Task 3",
+      "dimension": "approval",
+      "name": "Unapproved proposal cannot be exported",
+      "expected": "HTTP 409 approval_required",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 21.7,
+      "detail": {
+        "http": 409,
+        "body": {
+          "detail": {
+            "error": "approval_required",
+            "message": "proposal must be approved by a human before export"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "T3-M11",
+      "task": "Task 3",
+      "dimension": "approval",
+      "name": "Named reviewer approval is recorded",
+      "expected": "approved + reviewer mark",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 22.4,
+      "detail": {
+        "http": 200,
+        "approval": "approved",
+        "approved_by": "Eval Reviewer"
+      }
+    },
+    {
+      "case_id": "T3-M12",
+      "task": "Task 3",
+      "dimension": "approval",
+      "name": "Approved proposal exports as markdown",
+      "expected": "HTTP 200 + SOW sections",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 8.4,
+      "detail": {
+        "http": 200,
+        "bytes": 4652,
+        "approved_by": "Eval Reviewer"
+      }
+    },
+    {
+      "case_id": "T3-M13",
+      "task": "Task 3",
+      "dimension": "diff",
+      "name": "Follow-up diff finds adds, edits, removal and deferral",
+      "expected": "added>=2, changed>=1, removed=1, unchanged>=7",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 335.5,
+      "detail": {
+        "http": 200,
+        "summary": {
+          "added": 2,
+          "changed": 1,
+          "removed": 1,
+          "unchanged": 8,
+          "out_of_scope": 1,
+          "total_changes": 5,
+          "estimate_impact_hours": 9,
+          "baseline_requirements": 11,
+          "followup_requirements": 8
+        }
+      }
+    },
+    {
+      "case_id": "T3-M14",
+      "task": "Task 3",
+      "dimension": "diff",
+      "name": "Changed search and added Spanish are identified",
+      "expected": "search changed + Spanish added",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 0.0,
+      "detail": {
+        "changed": [
+          "We need advanced search with filters for location and category"
+        ],
+        "added": [
+          "Add featured listings with a badge and priority placement",
+          "We also need a Spanish version of the site"
+        ]
+      }
+    },
+    {
+      "case_id": "T3-M15",
+      "task": "Task 3",
+      "dimension": "diff",
+      "name": "Deadline and budget changes are tracked",
+      "expected": ">=2 changed constraints incl. May and 20k",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 0.0,
+      "detail": {
+        "changed_constraints": [
+          {
+            "change_type": "changed",
+            "baseline": "We must launch before the end of March",
+            "followup": "Change the launch deadline to the end of May",
+            "note": "Constraint updated in the follow-up."
+          },
+          {
+            "change_type": "changed",
+            "baseline": "Our budget is 15,000 dollars",
+            "followup": "The budget is now 20,000 dollars",
+            "note": "Constraint updated in the follow-up."
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "T3-M16",
+      "task": "Task 3",
+      "dimension": "approval",
+      "name": "Applying a change resets approval to draft",
+      "expected": "applied + draft",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 326.3,
+      "detail": {
+        "http": 200,
+        "applied": true,
+        "approval": "draft"
+      }
+    },
+    {
+      "case_id": "T3-M17",
+      "task": "Task 3",
+      "dimension": "approval",
+      "name": "Applied scope re-scopes and re-blocks export",
+      "expected": "Spanish in, ERP out, 409",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 17.7,
+      "detail": {
+        "requirements": 12,
+        "spanish": true,
+        "erp": false,
+        "export": 409
+      }
+    },
+    {
+      "case_id": "T3-M18",
+      "task": "Task 3",
+      "dimension": "quality",
+      "name": "Ambiguous workshop produces open questions",
+      "expected": ">=3 questions + draft",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 268.3,
+      "detail": {
+        "http": 200,
+        "approval": "draft",
+        "questions": [
+          "Faster, more filters, or more relevant results?",
+          "Do we need SSO for members or only for admins?",
+          "We haven't decided whether to support companies or individuals",
+          "We don't have acceptance criteria yet"
+        ]
+      }
+    },
+    {
+      "case_id": "T3-M19",
+      "task": "Task 3",
+      "dimension": "quality",
+      "name": "SSO contradiction is flagged, not resolved silently",
+      "expected": ">=1 contradiction mentioning SSO",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 0.0,
+      "detail": {
+        "contradictions": [
+          {
+            "text_a": "We need SSO with Okta.",
+            "text_b": "We no longer need SSO with Okta; we'll use the current login.",
+            "sources": [
+              {
+                "speaker": "Marcus",
+                "timestamp": "01:00",
+                "quote": "Fine. We need SSO with Okta."
+              },
+              {
+                "speaker": "Marcus",
+                "timestamp": "04:25",
+                "quote": "We no longer need SSO with Okta; we'll use the current login."
+              }
+            ],
+            "note": "Statements overlap but disagree in polarity; confirm with the client."
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "T3-M20",
+      "task": "Task 3",
+      "dimension": "quality",
+      "name": "Vague search request is custom scope with a risk",
+      "expected": "search custom + risk",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 0.0,
+      "detail": {
+        "search": [
+          [
+            "We want to make search better",
+            "custom"
+          ]
+        ],
+        "risks": [
+          "I think we should just copy what Amazon does"
+        ]
+      }
+    },
+    {
+      "case_id": "T3-M21",
+      "task": "Task 3",
+      "dimension": "quality",
+      "name": "Missing acceptance criteria becomes an open question",
+      "expected": "acceptance-criteria question",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 0.0,
+      "detail": {
+        "questions": [
+          "Faster, more filters, or more relevant results?",
+          "Do we need SSO for members or only for admins?",
+          "We haven't decided whether to support companies or individuals",
+          "We don't have acceptance criteria yet"
+        ]
+      }
+    },
+    {
+      "case_id": "T3-M22",
+      "task": "Task 3",
+      "dimension": "robustness",
+      "name": "Unlabeled transcript is parsed with Unknown speakers",
+      "expected": "requirements with Unknown speaker",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 108.6,
+      "detail": {
+        "upload_http": 200,
+        "analyze_http": 200,
+        "requirements": 2,
+        "speakers": [
+          "Unknown"
+        ]
+      }
+    },
+    {
+      "case_id": "T3-M23",
+      "task": "Task 3",
+      "dimension": "scale",
+      "name": "Long transcript is chunked without losing scope",
+      "expected": ">=2 chunks, >=2 requirements",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 151.2,
+      "detail": {
+        "upload_http": 200,
+        "chunks": 6,
+        "requirements": 2,
+        "words": 2723
+      }
+    },
+    {
+      "case_id": "T3-M24",
+      "task": "Task 3",
+      "dimension": "schema",
+      "name": "Analyze without a transcript id is rejected",
+      "expected": "HTTP 422",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 7.5,
+      "detail": {
+        "http": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "missing",
+              "loc": [
+                "body",
+                "transcript_id"
+              ],
+              "msg": "Field required",
+              "input": {}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "T3-M25",
+      "task": "Task 3",
+      "dimension": "schema",
+      "name": "Approval without a reviewer is rejected",
+      "expected": "HTTP 422",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 6.5,
+      "detail": {
+        "http": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "string_too_short",
+              "loc": [
+                "body",
+                "approved_by"
+              ],
+              "msg": "String should have at least 2 characters",
+              "input": "",
+              "ctx": {
+                "min_length": 2
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "T3-M26",
+      "task": "Task 3",
+      "dimension": "schema",
+      "name": "Transcript shorter than the minimum is rejected",
+      "expected": "HTTP 422",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 7.0,
+      "detail": {
+        "http": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "string_too_short",
+              "loc": [
+                "body",
+                "content"
+              ],
+              "msg": "String should have at least 20 characters",
+              "input": "too short",
+              "ctx": {
+                "min_length": 20
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "T3-M27",
+      "task": "Task 3",
+      "dimension": "schema",
+      "name": "Stats count seeded transcripts and projects",
+      "expected": ">=3 transcripts, >=1 project",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 8.2,
+      "detail": {
+        "http": 200,
+        "body": {
+          "transcripts": 5,
+          "projects": 6,
+          "approved_projects": 0,
+          "change_logs": 4,
+          "avg_analysis_ms": 281.7
+        }
+      }
+    },
+    {
+      "case_id": "T3-M28",
+      "task": "Task 3",
+      "dimension": "diff",
+      "name": "Unmentioned baseline items stay unchanged",
+      "expected": ">=7 unchanged pairs linked",
+      "status": "pass",
+      "known_issue": false,
+      "known_issue_note": null,
+      "duration_ms": 0.0,
+      "detail": {
+        "unchanged": 8
+      }
+    }
+  ]
+}
