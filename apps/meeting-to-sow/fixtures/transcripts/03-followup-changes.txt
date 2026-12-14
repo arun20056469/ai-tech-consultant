@@ -1,0 +1,20 @@
+# Follow-up call - Northwind scope changes
+
+[00:00] Priya: We reviewed the proposal and want to change a few things.
+[00:15] Priya: Add featured listings with a badge and priority placement.
+[00:35] Daniel: Noted. Anything to remove?
+[00:45] Priya: Drop the ERP integration for now.
+[01:00] Daniel: That also removes the NetSuite dependency from the plan.
+[01:15] Priya: Change the launch deadline to the end of May.
+[01:30] Priya: The budget is now 20,000 dollars.
+[01:45] Priya: We want advanced search with filters for location, category, and a map view.
+[02:05] Daniel: Earlier you said maps could wait, so I'll log this as a scope change.
+[02:20] Priya: We decided to include a simple map view in phase one.
+[02:40] Priya: We still want paid listings with monthly recurring payments.
+[03:00] Priya: We still need analytics for listing views and contact clicks.
+[03:20] Priya: We also need a Spanish version of the site.
+[03:40] Priya: We need the site to load in under 2 seconds on mobile.
+[04:00] Priya: The mobile app is out of scope.
+[04:15] Priya: We decided listings do require admin approval.
+[04:30] Daniel: I'll update the open questions and the estimate.
+[04:45] Priya: Thanks.

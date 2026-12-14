@@ -1,0 +1,29 @@
+# Discovery call - Northwind directory redesign
+
+[00:00] Priya: Thanks for joining. We're planning a redesign of our Northwind directory and want to get a scope together.
+[00:18] Daniel: Happy to help. Walk me through what you need.
+[00:32] Priya: We need a redesign of the directory homepage and category pages.
+[00:48] Priya: We want paid listings with monthly recurring payments.
+[01:05] Priya: Can you make the phone number required at checkout?
+[01:22] Daniel: That may already be a setting in the platform. We'll verify before estimating custom work.
+[01:38] Priya: We need advanced search with filters for location and category.
+[01:56] Daniel: Do you need map search as well?
+[02:10] Priya: Not right now. We can look at maps later.
+[02:24] Priya: Please integrate our ERP so new members sync automatically.
+[02:44] Daniel: Which ERP are you using?
+[02:50] Priya: NetSuite. Their team is ready to share API access.
+[03:10] Priya: We must launch before the end of March.
+[03:26] Daniel: That's tight but possible if scope stays fixed.
+[03:40] Priya: Our budget is 15,000 dollars.
+[03:55] Priya: We decided to keep the existing brand colors.
+[04:10] Priya: We are not sure whether listings need approval.
+[04:26] Daniel: We'll confirm that before the proposal.
+[04:40] Priya: We need analytics for listing views and contact clicks.
+[05:00] Priya: Email notifications should go to the member and the admin.
+[05:20] Priya: We need the site to load in under 2 seconds on mobile.
+[05:40] Priya: Remove the old blog from the navigation.
+[05:55] Daniel: Understood. What about the mobile app?
+[06:10] Priya: Let's leave the mobile app out of scope for now.
+[06:25] Priya: The ERP vendor may change their API in Q2, which is a risk.
+[06:45] Daniel: I'll capture that as a dependency and risk.
+[07:00] Priya: Thanks. That's everything for today.
