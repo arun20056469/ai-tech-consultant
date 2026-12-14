@@ -1,0 +1,22 @@
+# Production override for a Linux VPS with a real domain.
+# Usage:
+#   DOMAIN=consultant.example.com docker compose \
+#     -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+#
+# Caddy obtains and renews TLS certificates automatically. Point the domain's
+# A/AAAA record at the VPS before starting, and allow inbound 80/443.
+
+services:
+  web:
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile.prod:/etc/caddy/Caddyfile:ro
+      - ./apps/web:/srv:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  caddy-data:
+  caddy-config:

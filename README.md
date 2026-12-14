@@ -22,7 +22,7 @@ cp .env.example .env
 docker compose up --build -d
 ```
 
-Open <http://localhost:8080>. API docs: <http://localhost:8080/kb/docs> and <http://localhost:8080/sow/docs>. Stop with `docker compose down`.
+Open <http://localhost:8080>. API docs: <http://localhost:8080/kb/docs> and <http://localhost:8080/sow/docs>. Stop with `docker compose down`. For a 24/7 public deployment behind automatic HTTPS, see [deploy/DEPLOY.md](deploy/DEPLOY.md).
 
 ## Tests
 

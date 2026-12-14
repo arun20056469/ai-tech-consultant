@@ -10,6 +10,7 @@ services:
       # KNOWLEDGE_API_KEY: ${KNOWLEDGE_API_KEY:-}
     volumes:
       - kb-data:/data
+    restart: unless-stopped
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"]
       interval: 15s
@@ -30,6 +31,7 @@ services:
       # ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
     volumes:
       - inbox-data:/data
+    restart: unless-stopped
     depends_on:
       knowledge-brain:
         condition: service_healthy
@@ -51,6 +53,7 @@ services:
       # SOW_API_KEY: ${SOW_API_KEY:-}
     volumes:
       - sow-data:/data
+    restart: unless-stopped
     depends_on:
       knowledge-brain:
         condition: service_healthy
@@ -84,6 +87,7 @@ services:
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ./apps/web:/srv:ro
+    restart: unless-stopped
     depends_on:
       knowledge-brain:
         condition: service_healthy
