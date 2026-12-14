@@ -2,12 +2,12 @@
 
 ## Repository and implementation
 
-- [ ] One GitHub repository with one folder per task. *(local monorepo ready; push pending)*
+- [x] One GitHub repository with one folder per task: <https://github.com/arun20056469/ai-tech-consultant>.
 - [x] Task 1 and Task 3 use Python; Task 2 uses strict TypeScript.
 - [x] Tasks 2 and 3 call Task 1 over its HTTP API.
 - [x] One command starts the full local system (`docker compose up --build -d`).
 - [x] Tests cover main success paths, failures, retries, and safety cases.
-- [ ] Git commits are spread across the four work days. *(history not yet created)*
+- [ ] Git commits are spread across the four work days. *(five commits exist, all dated 2026-12-14; a reconstructed four-day timeline was explicitly declined)*
 - [x] No API keys, personal data, or secrets are committed.
 
 ## Task 1 — Knowledge Brain
@@ -45,5 +45,6 @@
 - [ ] EVALS.md: 2–3 pages, 20+ cases per task, model comparison, quality/cost/speed. *(80 cases and measured offline baseline complete; live Claude comparison not run because no API key was available — documented explicitly.)*
 - [x] AI_LOG.md: one page maximum, five real requests and one rejected answer.
 - [ ] Demo video: 10 minutes maximum, face visible for first 30 seconds, all tasks, one failure.
+- [ ] 24/7 live deployment link. *(Docker/Caddy production stack is ready; a public tunnel passed 25/25 but is temporary. A persistent host or account credentials are still required.)*
 - [x] Total written content is within the assignment's 6–10 page target (~4,640 words, ~9.3 pages at 500 words/page).
 - [ ] Live-review readiness: explain code and make a small change without relying on AI to explain it.
