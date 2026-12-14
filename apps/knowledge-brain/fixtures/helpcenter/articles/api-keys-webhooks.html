@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><title>Create API keys and webhooks</title><link rel="canonical" href="https://help.brightlaunch.example/articles/api-keys-webhooks"></head>
+<body>
+<main>
+  <h1>Create API keys and webhooks</h1>
+  <p>The BrightLaunch API lets you manage members, listings, and plans from your own applications. API access is available on Business plans.</p>
+  <h2>Create an API key</h2>
+  <ul>
+    <li>Open <strong>Settings &gt; Developers &gt; API keys</strong>.</li>
+    <li>Select <strong>Create key</strong> and name the integration.</li>
+    <li>Choose scopes. Use the smallest set of scopes the integration needs.</li>
+    <li>Copy the key immediately. It is shown only once.</li>
+  </ul>
+  <p>Send the key in the <code>Authorization: Bearer</code> header. Never place an API key in client-side JavaScript or a public repository.</p>
+  <h2>Rotate a key</h2>
+  <p>Create a replacement key, deploy it, confirm traffic uses the new key, then revoke the old key. Revocation takes effect within 60 seconds.</p>
+  <h2>Webhooks</h2>
+  <p>Register an HTTPS endpoint under <strong>Settings &gt; Developers &gt; Webhooks</strong>. BrightLaunch signs each request with an HMAC-SHA256 signature in the <code>X-BrightLaunch-Signature</code> header. Verify the signature before processing the event.</p>
+  <h2>Retries and delivery</h2>
+  <p>Failed webhook deliveries are retried with exponential backoff for up to 24 hours. Return a 2xx response within 10 seconds. Duplicate delivery is possible, so make handlers idempotent by using the event id.</p>
+  <h2>Rate limits</h2>
+  <p>The default limit is 120 requests per minute per key. A 429 response includes a <code>Retry-After</code> header. Respect it before retrying.</p>
+</main>
+</body>
+</html>

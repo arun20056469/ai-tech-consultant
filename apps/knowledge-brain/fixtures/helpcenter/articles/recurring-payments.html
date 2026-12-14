@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><title>Configure recurring payments</title><link rel="canonical" href="https://help.brightlaunch.example/articles/recurring-payments"></head>
+<body>
+<main>
+  <h1>Configure recurring payments</h1>
+  <p>BrightLaunch supports recurring subscription billing for membership plans. Recurring payments require a connected payment processor.</p>
+  <h2>Connect a payment processor</h2>
+  <p>Go to <strong>Settings &gt; Payments</strong> and select <strong>Connect processor</strong>. BrightLaunch supports Stripe and PayPal. Complete the processor onboarding flow, then return to BrightLaunch and confirm the connection status shows <strong>Active</strong>.</p>
+  <h2>Create a recurring plan</h2>
+  <ul>
+    <li>Open <strong>Plans &gt; New plan</strong>.</li>
+    <li>Choose <strong>Recurring</strong> as the billing type.</li>
+    <li>Set the price, currency, and interval: monthly, quarterly, or yearly.</li>
+    <li>Choose whether the plan includes a free trial. Trials can be 7, 14, or 30 days.</li>
+    <li>Save the plan and attach it to a membership level.</li>
+  </ul>
+  <h2>Manage failed payments</h2>
+  <p>When a recurring charge fails, BrightLaunch retries the charge after 3 days and again after 7 days. You can enable <strong>Smart Retry</strong> under Settings &gt; Payments to let the processor choose the retry time. Members receive an automatic email with a secure update-payment link.</p>
+  <h2>Cancel or pause a subscription</h2>
+  <p>Open the member record, choose the subscription, and select <strong>Pause</strong> or <strong>Cancel</strong>. Cancellation at period end keeps access until the paid period expires. Cancelling immediately ends access and does not automatically issue a refund.</p>
+</main>
+</body>
+</html>

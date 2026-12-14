@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><title>Customize the checkout page</title><link rel="canonical" href="https://help.brightlaunch.example/articles/checkout-customization"></head>
+<body>
+<main>
+  <h1>Customize the checkout page</h1>
+  <p>The checkout page collects billing details for paid membership plans. You can change the fields, the order summary, and the confirmation message.</p>
+  <h2>Edit checkout fields</h2>
+  <p>Open <strong>Settings &gt; Checkout &gt; Form fields</strong>. Drag fields to reorder them and toggle the switch beside a field to make it required or optional. The email field is always required and cannot be removed.</p>
+  <figure>
+    <img src="/images/checkout-form-fields.png" alt="Checkout form fields screen with the Require phone number toggle highlighted under Settings, Checkout, Form fields.">
+    <figcaption>Enable Require phone number in Settings &gt; Checkout &gt; Form fields. The toggle sits to the right of the Phone field.</figcaption>
+  </figure>
+  <h2>Require a phone number</h2>
+  <p>To require a phone number during checkout, open <strong>Settings &gt; Checkout &gt; Form fields</strong> and turn on <strong>Require phone number</strong>. The toggle is shown in the screenshot above. Save the change; it applies to new checkouts immediately.</p>
+  <h2>Change the confirmation message</h2>
+  <p>Open <strong>Settings &gt; Checkout &gt; Confirmation</strong> and edit the rich-text message. Merge tags such as {{member_name}} and {{plan_name}} are supported. The confirmation message is also used in the receipt email.</p>
+  <h2>Add a custom field</h2>
+  <p>Select <strong>Add field</strong>, choose a field type, and give it a label. Custom fields are stored on the member record and can be exported. Do not collect payment card numbers in a custom field.</p>
+  <h2>Supported payment methods</h2>
+  <p>Card payments are enabled by default when a processor is connected. Apple Pay and Google Pay appear automatically on supported devices and require HTTPS.</p>
+</main>
+</body>
+</html>

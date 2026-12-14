@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><title>Connect a custom domain</title><link rel="canonical" href="https://help.brightlaunch.example/articles/custom-domains"></head>
+<body>
+<main>
+  <h1>Connect a custom domain</h1>
+  <p>Paid workspaces can serve the directory on a custom domain such as directory.example.com. HTTPS certificates are issued automatically after DNS verification.</p>
+  <h2>Add the domain</h2>
+  <p>Open <strong>Settings &gt; Domains</strong> and select <strong>Add domain</strong>. Enter the hostname without https://. BrightLaunch shows the DNS records to create.</p>
+  <h2>Configure DNS</h2>
+  <ul>
+    <li>Create a CNAME record from your subdomain to <code>sites.brightlaunch.example</code>.</li>
+    <li>For an apex domain, use the A records shown in the dashboard instead of a CNAME.</li>
+    <li>Remove conflicting AAAA records before verifying.</li>
+  </ul>
+  <h2>Verify and issue a certificate</h2>
+  <p>Press <strong>Verify DNS</strong>. Verification can take up to 24 hours to propagate. When verification succeeds, BrightLaunch requests a TLS certificate and redirects http to https. Certificate issuance normally completes within 15 minutes.</p>
+  <h2>Common problems</h2>
+  <p>If verification fails, confirm that the CNAME points to sites.brightlaunch.example and that no proxy mode is intercepting DNS. Cloudflare proxy mode must be disabled during verification.</p>
+</main>
+</body>
+</html>

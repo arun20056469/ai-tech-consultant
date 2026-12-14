@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><title>Import contacts from a CSV file</title><link rel="canonical" href="https://help.brightlaunch.example/articles/import-contacts"></head>
+<body>
+<main>
+  <h1>Import contacts from a CSV file</h1>
+  <p>You can import members and contacts from a CSV file with up to 50,000 rows. Imports run in the background and send a summary email when they finish.</p>
+  <h2>Prepare the file</h2>
+  <p>Use a UTF-8 encoded CSV with a header row. Required columns are email and first_name. Optional columns include last_name, company, phone, tags, and membership_level. Separate multiple tags with a semicolon.</p>
+  <h2>Run the import</h2>
+  <ul>
+    <li>Open <strong>Members &gt; Import</strong>.</li>
+    <li>Download the template or upload your own CSV.</li>
+    <li>Map each column to a BrightLaunch field.</li>
+    <li>Choose whether to update existing members when the email matches.</li>
+    <li>Start the import and monitor progress on the import screen.</li>
+  </ul>
+  <h2>Fix failed rows</h2>
+  <p>Rows that fail validation are listed with a reason. Common causes are duplicate email addresses, invalid membership levels, and malformed dates. Fix the rows and re-import only the failed file; existing members are not duplicated.</p>
+  <h2>Limits</h2>
+  <p>Each import accepts one file up to 25 MB. Larger imports must be split. Phone numbers are stored in E.164 format when a country code is present.</p>
+</main>
+</body>
+</html>
